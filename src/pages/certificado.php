@@ -19,7 +19,7 @@ if (!$cert) {
     <main class="cert-not-found">
         <h1>Certificado no encontrado</h1>
         <p>El certificado solicitado no existe o el enlace es incorrecto.</p>
-        <a class="cert-btn" href="/src/pages/certificados.php">Volver a certificados</a>
+        <a class="cert-btn" href="<?= url('/src/pages/certificados.php') ?>">Volver a certificados</a>
     </main>
 </body>
 </html>
@@ -42,7 +42,7 @@ $es_anulado = $cert['estado'] === 'anulado';
 <?php $title = 'Certificado ' . $cert['codigo']; $styles = ['certificado']; include __DIR__ . '/../modules/head.php'; ?>
 <body class="cert-page">
     <header class="print-bar">
-        <a class="cert-btn" href="/src/pages/certificados.php">
+        <a class="cert-btn" href="<?= url('/src/pages/certificados.php') ?>">
             <i class="fi fi-rr-arrow-left" aria-hidden="true"></i> Volver a certificados
         </a>
         <span class="print-bar-code"><?= htmlspecialchars($cert['codigo']) ?></span>
@@ -93,6 +93,6 @@ $es_anulado = $cert['estado'] === 'anulado';
         </article>
     </main>
 
-    <script src="/assets/js/certificado.js"></script>
+    <script src="<?= url('/assets/js/certificado.js') ?>"></script>
 </body>
 </html>

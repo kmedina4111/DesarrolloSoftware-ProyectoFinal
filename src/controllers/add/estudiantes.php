@@ -6,7 +6,7 @@ require_once __DIR__ . '/../validate/estudiantes.php';
 require_once __DIR__ . '/../../models/add/estudiantes.php';
 
 exigir_login();
-const PAGINA_ESTUDIANTES = '/src/pages/clientes.php';
+const PAGINA_ESTUDIANTES = BASE . '/src/pages/clientes.php';
 exigir_post(PAGINA_ESTUDIANTES);
 
 [$datos, $error] = estudiantes_validar($_POST);

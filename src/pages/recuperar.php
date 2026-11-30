@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config.php/app.php';
 $sent = $_SERVER['REQUEST_METHOD'] === 'POST';
 $email = $_POST['email'] ?? '';
 ?>
@@ -61,12 +62,12 @@ $email = $_POST['email'] ?? '';
                     </form>
                 <?php endif; ?>
 
-                <a class="back" href="/index.php"><i class="fi fi-rr-arrow-left" aria-hidden="true"></i> Volver a iniciar sesión</a>
+                <a class="back" href="<?= url('/index.php') ?>"><i class="fi fi-rr-arrow-left" aria-hidden="true"></i> Volver a iniciar sesión</a>
             </article>
         </section>
     </main>
 
-    <script src="/assets/js/aurora.js"></script>
-    <script src="/assets/js/login.js"></script>
+    <script src="<?= url('/assets/js/aurora.js') ?>"></script>
+    <script src="<?= url('/assets/js/login.js') ?>"></script>
 </body>
 </html>

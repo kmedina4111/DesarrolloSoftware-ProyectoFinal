@@ -77,7 +77,7 @@ $hoy = date('Y-m-d');
                                                 <td>
                                                     <div class="row-actions">
                                                         <?php if ($c['estado'] !== 'anulado'): ?>
-                                                            <a class="icon-btn" href="/src/pages/certificado.php?id=<?= (int) $c['id'] ?>" target="_blank" rel="noopener" aria-label="Ver o imprimir certificado <?= htmlspecialchars($c['codigo']) ?>"><i class="fi fi-rr-download" aria-hidden="true"></i></a>
+                                                            <a class="icon-btn" href="<?= url('/src/pages/certificado.php') ?>?id=<?= (int) $c['id'] ?>" target="_blank" rel="noopener" aria-label="Ver o imprimir certificado <?= htmlspecialchars($c['codigo']) ?>"><i class="fi fi-rr-download" aria-hidden="true"></i></a>
                                                         <?php else: ?>
                                                             <button type="button" class="icon-btn" disabled aria-label="Descarga no disponible"><i class="fi fi-rr-download" aria-hidden="true"></i></button>
                                                         <?php endif; ?>
@@ -102,8 +102,8 @@ $hoy = date('Y-m-d');
                     <h2 id="certificado-form-title">Emitir certificado</h2>
                     <p id="certificado-form-sub" class="muted">Requiere pago validado y curso aprobado</p>
 
-                    <form id="certificado-form" class="form" method="post" action="/src/controllers/add/certificados.php"
-                          data-action-editar="/src/controllers/update/certificados.php"
+                    <form id="certificado-form" class="form" method="post" action="<?= url('/src/controllers/add/certificados.php') ?>"
+                          data-action-editar="<?= url('/src/controllers/update/certificados.php') ?>"
                           data-old="<?= $old ? htmlspecialchars(json_encode($old)) : '' ?>"
                           data-requisitos="<?= htmlspecialchars(json_encode((object) $requisitos)) ?>">
                         <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
@@ -142,7 +142,7 @@ $hoy = date('Y-m-d');
                         </div>
                     </form>
 
-                    <form id="aprobar-form" class="aprobar-form" method="post" action="/src/controllers/update/matriculas.php" hidden>
+                    <form id="aprobar-form" class="aprobar-form" method="post" action="<?= url('/src/controllers/update/matriculas.php') ?>" hidden>
                         <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
                         <input type="hidden" name="estudiante_id" value="">
                         <input type="hidden" name="curso_id" value="">
@@ -156,7 +156,7 @@ $hoy = date('Y-m-d');
     </div>
 
     <dialog id="anular-dialog" class="confirm" aria-labelledby="anular-title">
-        <form method="post" action="/src/controllers/delete/certificados.php">
+        <form method="post" action="<?= url('/src/controllers/delete/certificados.php') ?>">
             <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
             <input type="hidden" name="accion" value="anular">
             <input type="hidden" name="id" value="">
@@ -173,8 +173,8 @@ $hoy = date('Y-m-d');
         </form>
     </dialog>
 
-    <script src="/assets/js/aurora.js"></script>
-    <script src="/assets/js/sidebar.js"></script>
-    <script src="/assets/js/certificados.js"></script>
+    <script src="<?= url('/assets/js/aurora.js') ?>"></script>
+    <script src="<?= url('/assets/js/sidebar.js') ?>"></script>
+    <script src="<?= url('/assets/js/certificados.js') ?>"></script>
 </body>
 </html>

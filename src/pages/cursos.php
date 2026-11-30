@@ -78,7 +78,7 @@ $opciones = function (array $lista, string $actual): string {
                                                 <td><span class="badge badge-<?= $estado ?>"><?= $estados[$estado] ?></span></td>
                                                 <td>
                                                     <div class="row-actions">
-                                                        <a class="icon-btn" href="/src/pages/pagos.php?curso=<?= (int) $c['id'] ?>" aria-label="Ver pagos de <?= htmlspecialchars($c['nombre']) ?>"><i class="fi fi-rr-eye" aria-hidden="true"></i></a>
+                                                        <a class="icon-btn" href="<?= url('/src/pages/pagos.php') ?>?curso=<?= (int) $c['id'] ?>" aria-label="Ver pagos de <?= htmlspecialchars($c['nombre']) ?>"><i class="fi fi-rr-eye" aria-hidden="true"></i></a>
                                                         <button type="button" class="icon-btn" data-accion="editar" aria-label="Editar <?= htmlspecialchars($c['nombre']) ?>"><i class="fi fi-rr-pencil" aria-hidden="true"></i></button>
                                                         <button type="button" class="icon-btn" data-accion="quitar" aria-label="Desactivar o eliminar <?= htmlspecialchars($c['nombre']) ?>"><i class="fi fi-rr-cross-small" aria-hidden="true"></i></button>
                                                     </div>
@@ -100,8 +100,8 @@ $opciones = function (array $lista, string $actual): string {
                     <h2 id="curso-form-title">Nuevo curso</h2>
                     <p class="muted">Formulario de creación / edición</p>
 
-                    <form id="curso-form" class="form" method="post" action="/src/controllers/add/cursos.php"
-                          data-action-editar="/src/controllers/update/cursos.php"
+                    <form id="curso-form" class="form" method="post" action="<?= url('/src/controllers/add/cursos.php') ?>"
+                          data-action-editar="<?= url('/src/controllers/update/cursos.php') ?>"
                           data-old="<?= $old ? htmlspecialchars(json_encode($old)) : '' ?>">
                         <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
                         <input type="hidden" name="id" value="">
@@ -154,7 +154,7 @@ $opciones = function (array $lista, string $actual): string {
     </div>
 
     <dialog id="quitar-dialog" class="confirm" aria-labelledby="quitar-title">
-        <form method="post" action="/src/controllers/delete/cursos.php">
+        <form method="post" action="<?= url('/src/controllers/delete/cursos.php') ?>">
             <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
             <input type="hidden" name="id" value="">
             <div class="confirm-head">
@@ -172,8 +172,8 @@ $opciones = function (array $lista, string $actual): string {
         </form>
     </dialog>
 
-    <script src="/assets/js/aurora.js"></script>
-    <script src="/assets/js/sidebar.js"></script>
-    <script src="/assets/js/cursos.js"></script>
+    <script src="<?= url('/assets/js/aurora.js') ?>"></script>
+    <script src="<?= url('/assets/js/sidebar.js') ?>"></script>
+    <script src="<?= url('/assets/js/cursos.js') ?>"></script>
 </body>
 </html>

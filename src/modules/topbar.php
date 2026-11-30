@@ -17,7 +17,7 @@ $rol_top = $etiquetas_rol_top[$usuario_top['rol'] ?? ''] ?? ucfirst((string) ($u
     </nav>
 
     <div class="topbar-actions">
-        <form class="search" role="search" action="/src/pages/clientes.php" method="get">
+        <form class="search" role="search" action="<?= url('/src/pages/clientes.php') ?>" method="get">
             <i class="fi fi-rr-search" aria-hidden="true"></i>
             <input type="search" name="q" placeholder="Buscar estudiante o pago..." aria-label="Buscar estudiante o pago">
         </form>
@@ -33,7 +33,7 @@ $rol_top = $etiquetas_rol_top[$usuario_top['rol'] ?? ''] ?? ucfirst((string) ($u
                     <p class="user-name"><?= htmlspecialchars($usuario_top['nombre']) ?></p>
                     <p class="user-role"><?= htmlspecialchars($rol_top) ?></p>
                 </div>
-                <form method="post" action="/src/controllers/AuthController.php">
+                <form method="post" action="<?= url('/src/controllers/AuthController.php') ?>">
                     <input type="hidden" name="csrf" value="<?= htmlspecialchars(csrf_token()) ?>">
                     <input type="hidden" name="accion" value="logout">
                     <button type="submit" class="user-dropdown-logout" role="menuitem">

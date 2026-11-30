@@ -18,7 +18,7 @@ if (!$datos) {
     <main class="report-empty">
         <h1>Reporte no encontrado</h1>
         <p>El módulo solicitado no es válido.</p>
-        <a class="report-btn" href="/src/pages/overview.php">Volver al panel</a>
+        <a class="report-btn" href="<?= url('/src/pages/overview.php') ?>">Volver al panel</a>
     </main>
 </body>
 </html>
@@ -79,6 +79,6 @@ $generado = date('d/m/Y H:i');
         <?php endif; ?>
     </main>
 
-    <script src="/assets/js/reporte.js"></script>
+    <script src="<?= url('/assets/js/reporte.js') ?>"></script>
 </body>
 </html>

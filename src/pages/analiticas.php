@@ -59,7 +59,7 @@ require __DIR__ . '/../controllers/list/analiticas.php';
                 <section class="panel" aria-label="Ingresos por método de pago">
                     <div class="panel-head">
                         <h2>Métodos de pago</h2>
-                        <a href="/src/pages/pagos.php?estado=validado">Ver pagos</a>
+                        <a href="<?= url('/src/pages/pagos.php') ?>?estado=validado">Ver pagos</a>
                     </div>
                     <?php if ($metodos): ?>
                         <ul class="metric-list">
@@ -135,7 +135,7 @@ require __DIR__ . '/../controllers/list/analiticas.php';
                 <section class="panel panel-full" aria-label="Rendimiento por curso">
                     <div class="panel-head">
                         <h2>Rendimiento por curso</h2>
-                        <a href="/src/pages/cursos.php">Gestionar cursos</a>
+                        <a href="<?= url('/src/pages/cursos.php') ?>">Gestionar cursos</a>
                     </div>
                     <?php if ($cursos): ?>
                         <div class="table-scroll">
@@ -177,8 +177,8 @@ require __DIR__ . '/../controllers/list/analiticas.php';
         </main>
     </div>
 
-    <script src="/assets/js/aurora.js"></script>
-    <script src="/assets/js/sidebar.js"></script>
-    <script src="/assets/js/analiticas.js"></script>
+    <script src="<?= url('/assets/js/aurora.js') ?>"></script>
+    <script src="<?= url('/assets/js/sidebar.js') ?>"></script>
+    <script src="<?= url('/assets/js/analiticas.js') ?>"></script>
 </body>
 </html>

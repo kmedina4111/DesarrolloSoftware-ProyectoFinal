@@ -86,7 +86,7 @@ $hoy = date('Y-m-d');
                                                 <td class="muted"><?= htmlspecialchars(date('d/m/Y', strtotime($p['fecha']))) ?></td>
                                                 <td>
                                                     <?php if ($p['comprobante']): ?>
-                                                        <a class="file-link" href="/src/controllers/list/comprobante.php?id=<?= (int) $p['id'] ?>" target="_blank" rel="noopener">
+                                                        <a class="file-link" href="<?= url('/src/controllers/list/comprobante.php') ?>?id=<?= (int) $p['id'] ?>" target="_blank" rel="noopener">
                                                             <i class="fi fi-rr-document" aria-hidden="true"></i> Ver <?= htmlspecialchars(strtoupper(pathinfo($p['comprobante'], PATHINFO_EXTENSION))) ?>
                                                         </a>
                                                     <?php else: ?>—<?php endif; ?>
@@ -116,8 +116,8 @@ $hoy = date('Y-m-d');
                     <h2 id="pago-form-title">Registrar pago</h2>
                     <p id="pago-form-sub" class="muted">Nuevo pago</p>
 
-                    <form id="pago-form" class="form" method="post" enctype="multipart/form-data" action="/src/controllers/add/pagos.php"
-                          data-action-editar="/src/controllers/update/pagos.php"
+                    <form id="pago-form" class="form" method="post" enctype="multipart/form-data" action="<?= url('/src/controllers/add/pagos.php') ?>"
+                          data-action-editar="<?= url('/src/controllers/update/pagos.php') ?>"
                           data-old="<?= $old ? htmlspecialchars(json_encode($old)) : '' ?>">
                         <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
                         <input type="hidden" name="id" value="">
@@ -173,7 +173,7 @@ $hoy = date('Y-m-d');
     </div>
 
     <dialog id="anular-dialog" class="confirm" aria-labelledby="anular-title">
-        <form method="post" action="/src/controllers/delete/pagos.php">
+        <form method="post" action="<?= url('/src/controllers/delete/pagos.php') ?>">
             <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
             <input type="hidden" name="id" value="">
             <div class="confirm-head">
@@ -189,8 +189,8 @@ $hoy = date('Y-m-d');
         </form>
     </dialog>
 
-    <script src="/assets/js/aurora.js"></script>
-    <script src="/assets/js/sidebar.js"></script>
-    <script src="/assets/js/pagos.js"></script>
+    <script src="<?= url('/assets/js/aurora.js') ?>"></script>
+    <script src="<?= url('/assets/js/sidebar.js') ?>"></script>
+    <script src="<?= url('/assets/js/pagos.js') ?>"></script>
 </body>
 </html>

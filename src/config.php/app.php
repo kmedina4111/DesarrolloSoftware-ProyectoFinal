@@ -2,8 +2,34 @@
 /* Arranque común: sesión, token CSRF, mensajes flash y redirección.
    Se incluye al inicio de cada página y de cada controlador, antes de cualquier salida HTML. */
 
+/* BASE: carpeta del proyecto dentro del sitio, para que funcione tanto en la raíz (htdocs/) como en una
+   subcarpeta (htdocs/sendero/ → BASE = '/sendero'). Se detecta sola comparando la carpeta del proyecto
+   con el DOCUMENT_ROOT; la variable de entorno APP_BASE permite fijarla a mano si la detección falla. */
+if (!defined('BASE')) {
+    $base = getenv('APP_BASE');
+    if ($base === false) {
+        $raiz = str_replace('\\', '/', (string) realpath(__DIR__ . '/../..'));
+        $docroot = str_replace('\\', '/', (string) realpath($_SERVER['DOCUMENT_ROOT'] ?? ''));
+        $base = $docroot !== '' && str_starts_with($raiz, $docroot) ? substr($raiz, strlen($docroot)) : '';
+    }
+    define('BASE', rtrim($base, '/'));
+    unset($base, $raiz, $docroot);
+}
+
+// Ruta del sitio con la carpeta base delante: url('/src/pages/pagos.php') → '/sendero/src/pages/pagos.php'
+function url(string $ruta): string
+{
+    return BASE . $ruta;
+}
+
+// Cookie de sesión propia y limitada a la carpeta: no choca con otro proyecto PHP del mismo dominio
 if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
+    session_start([
+        'name'            => 'SENDERO_SID',
+        'cookie_path'     => BASE . '/',
+        'cookie_httponly' => true,
+        'cookie_samesite' => 'Lax',
+    ]);
 }
 
 // CSRF: cada formulario POST lleva un input hidden "csrf" con el valor de csrf_token()

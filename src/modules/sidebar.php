@@ -7,12 +7,12 @@ $rol_texto = $etiquetas_rol[$usuario['rol'] ?? ''] ?? ucfirst((string) ($usuario
 // Un enlace null = sección fuera de alcance por ahora (se muestra deshabilitada)
 $menu = [
     'Menú principal' => [
-        'dashboard'    => ['Dashboard', 'fi-rr-apps', '/src/pages/overview.php'],
-        'clientes'     => ['Estudiantes', 'fi-rr-users', '/src/pages/clientes.php'],
-        'pagos'        => ['Pagos', 'fi-rr-credit-card', '/src/pages/pagos.php'],
-        'cursos'       => ['Cursos', 'fi-rr-book-alt', '/src/pages/cursos.php'],
-        'certificados' => ['Certificación', 'fi-rr-diploma', '/src/pages/certificados.php'],
-        'analiticas'   => ['Analíticas', 'fi-rr-chart-histogram', '/src/pages/analiticas.php'],
+        'dashboard'    => ['Dashboard', 'fi-rr-apps', url('/src/pages/overview.php')],
+        'clientes'     => ['Estudiantes', 'fi-rr-users', url('/src/pages/clientes.php')],
+        'pagos'        => ['Pagos', 'fi-rr-credit-card', url('/src/pages/pagos.php')],
+        'cursos'       => ['Cursos', 'fi-rr-book-alt', url('/src/pages/cursos.php')],
+        'certificados' => ['Certificación', 'fi-rr-diploma', url('/src/pages/certificados.php')],
+        'analiticas'   => ['Analíticas', 'fi-rr-chart-histogram', url('/src/pages/analiticas.php')],
         'reportes'     => ['Reportes', 'fi-rr-document', null],
         'mensajes'     => ['Mensajes', 'fi-rr-envelope', null],
     ],
@@ -65,7 +65,7 @@ $menu = [
                 <p class="user-role"><?= htmlspecialchars($rol_texto) ?></p>
             </div>
         </div>
-        <form method="post" action="/src/controllers/AuthController.php" class="logout-form">
+        <form method="post" action="<?= url('/src/controllers/AuthController.php') ?>" class="logout-form">
             <input type="hidden" name="csrf" value="<?= htmlspecialchars(csrf_token()) ?>">
             <input type="hidden" name="accion" value="logout">
             <button type="submit" class="logout-btn" title="Cerrar sesión" aria-label="Cerrar sesión">

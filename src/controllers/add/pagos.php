@@ -8,7 +8,7 @@ require_once __DIR__ . '/../validate/pagos.php';
 require_once __DIR__ . '/../../models/add/pagos.php';
 
 exigir_login();
-const PAGINA_PAGOS = '/src/pages/pagos.php';
+const PAGINA_PAGOS = BASE . '/src/pages/pagos.php';
 exigir_post(PAGINA_PAGOS);
 
 $db = db();

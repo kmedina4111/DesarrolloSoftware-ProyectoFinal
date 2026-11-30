@@ -2,7 +2,7 @@
     require_once __DIR__ . '/src/config.php/auth.php';
 
     if (usuario_actual()) {
-        header('Location: /src/pages/overview.php', true, 303);
+        header('Location: ' . url('/src/pages/overview.php'), true, 303);
         exit;
     }
 
@@ -38,7 +38,7 @@
                     <span id="form-error-text"><?= htmlspecialchars($error ?? '') ?></span>
                 </p>
 
-                <form method="post" action="/src/controllers/AuthController.php" novalidate>
+                <form method="post" action="<?= url('/src/controllers/AuthController.php') ?>" novalidate>
                     <input type="hidden" name="csrf" value="<?= htmlspecialchars(csrf_token()) ?>">
                     <input type="hidden" name="accion" value="login">
                     <label for="email">Correo electrónico</label>
@@ -61,7 +61,7 @@
 
                     <div class="options">
                         <label><input type="checkbox" name="remember"> Recordarme</label>
-                        <a href="/src/pages/recuperar.php">¿Olvidaste tu contraseña?</a>
+                        <a href="<?= url('/src/pages/recuperar.php') ?>">¿Olvidaste tu contraseña?</a>
                     </div>
 
                     <button type="submit">
@@ -76,7 +76,7 @@
         </section>
     </main>
 
-    <script src="/assets/js/aurora.js"></script>
-    <script src="/assets/js/login.js"></script>
+    <script src="<?= url('/assets/js/aurora.js') ?>"></script>
+    <script src="<?= url('/assets/js/login.js') ?>"></script>
 </body>
 </html>

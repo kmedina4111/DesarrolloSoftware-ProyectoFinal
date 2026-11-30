@@ -10,7 +10,7 @@ require_once __DIR__ . '/../validate/certificados.php';
 require_once __DIR__ . '/../../models/update/certificados.php';
 
 exigir_login();
-const PAGINA_CERTIFICADOS = '/src/pages/certificados.php';
+const PAGINA_CERTIFICADOS = BASE . '/src/pages/certificados.php';
 exigir_post(PAGINA_CERTIFICADOS);
 
 $db = db();

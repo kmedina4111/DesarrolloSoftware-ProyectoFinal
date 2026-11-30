@@ -27,7 +27,7 @@ function reporte_obtener_datos(string $modulo, array $get): ?array
         return [
             'titulo'   => 'Reporte de Estudiantes',
             'archivo'  => 'estudiantes',
-            'volver'   => '/src/pages/clientes.php',
+            'volver'   => url('/src/pages/clientes.php'),
             'columnas' => ['DNI', 'Nombres completos', 'Correo', 'Teléfono celular', 'Estado', 'Fecha de registro'],
             'filas'    => array_map(fn(array $e): array => [
                 $e['dni'],
@@ -56,7 +56,7 @@ function reporte_obtener_datos(string $modulo, array $get): ?array
         return [
             'titulo'   => 'Reporte de Cursos',
             'archivo'  => 'cursos',
-            'volver'   => '/src/pages/cursos.php',
+            'volver'   => url('/src/pages/cursos.php'),
             'columnas' => ['Curso', 'Descripción', 'Modalidad', 'Duración (semanas)', 'Costo (S/)', 'Inscritos', 'Cupo', 'Estado'],
             'filas'    => array_map(fn(array $c): array => [
                 $c['nombre'],
@@ -86,7 +86,7 @@ function reporte_obtener_datos(string $modulo, array $get): ?array
         return [
             'titulo'   => 'Reporte de Pagos',
             'archivo'  => 'pagos',
-            'volver'   => '/src/pages/pagos.php',
+            'volver'   => url('/src/pages/pagos.php'),
             'columnas' => ['Referencia', 'Estudiante', 'DNI', 'Curso', 'Monto (S/)', 'Método de pago', 'Fecha', 'Estado'],
             'filas'    => array_map(fn(array $p): array => [
                 $p['ref'],
@@ -114,7 +114,7 @@ function reporte_obtener_datos(string $modulo, array $get): ?array
         return [
             'titulo'   => 'Reporte de Certificados',
             'archivo'  => 'certificados',
-            'volver'   => '/src/pages/certificados.php',
+            'volver'   => url('/src/pages/certificados.php'),
             'columnas' => ['Código', 'Estudiante', 'DNI', 'Curso', 'Fecha de emisión', 'Estado'],
             'filas'    => array_map(fn(array $c): array => [
                 $c['codigo'],

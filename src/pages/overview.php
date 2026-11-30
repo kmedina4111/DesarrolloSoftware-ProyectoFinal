@@ -25,7 +25,7 @@ require __DIR__ . '/../controllers/list/overview.php';
                 </nav>
                 <div class="page-actions">
                     <button type="button" class="btn"><i class="fi fi-rr-filter" aria-hidden="true"></i> Filtro</button>
-                    <a class="btn btn-dark" href="/src/pages/pagos.php"><i class="fi fi-rr-plus" aria-hidden="true"></i> Registrar pago</a>
+                    <a class="btn btn-dark" href="<?= url('/src/pages/pagos.php') ?>"><i class="fi fi-rr-plus" aria-hidden="true"></i> Registrar pago</a>
                 </div>
             </div>
 
@@ -44,7 +44,7 @@ require __DIR__ . '/../controllers/list/overview.php';
                 <section class="panel">
                     <div class="panel-head">
                         <h2>Pagos por validar</h2>
-                        <a href="/src/pages/pagos.php?estado=pendiente">Ver todos</a>
+                        <a href="<?= url('/src/pages/pagos.php') ?>?estado=pendiente">Ver todos</a>
                     </div>
                     <?php if ($pagos_pendientes): ?>
                         <table class="table">
@@ -86,7 +86,7 @@ require __DIR__ . '/../controllers/list/overview.php';
                 <section class="panel">
                     <div class="panel-head">
                         <h2>Estado de cursos</h2>
-                        <a href="/src/pages/cursos.php">Ver cursos</a>
+                        <a href="<?= url('/src/pages/cursos.php') ?>">Ver cursos</a>
                     </div>
                     <?php if ($cursos): ?>
                         <ul class="courses">
@@ -108,17 +108,17 @@ require __DIR__ . '/../controllers/list/overview.php';
                         <h2>Accesos rápidos</h2>
                     </div>
                     <nav class="quick" aria-label="Accesos rápidos">
-                        <a href="/src/pages/clientes.php"><i class="fi fi-rr-user-add" aria-hidden="true"></i> Nuevo estudiante</a>
-                        <a href="/src/pages/pagos.php"><i class="fi fi-rr-credit-card" aria-hidden="true"></i> Registrar pago</a>
-                        <a href="/src/pages/cursos.php"><i class="fi fi-rr-book-alt" aria-hidden="true"></i> Crear curso</a>
-                        <a href="/src/pages/certificados.php"><i class="fi fi-rr-diploma" aria-hidden="true"></i> Emitir certificado</a>
+                        <a href="<?= url('/src/pages/clientes.php') ?>"><i class="fi fi-rr-user-add" aria-hidden="true"></i> Nuevo estudiante</a>
+                        <a href="<?= url('/src/pages/pagos.php') ?>"><i class="fi fi-rr-credit-card" aria-hidden="true"></i> Registrar pago</a>
+                        <a href="<?= url('/src/pages/cursos.php') ?>"><i class="fi fi-rr-book-alt" aria-hidden="true"></i> Crear curso</a>
+                        <a href="<?= url('/src/pages/certificados.php') ?>"><i class="fi fi-rr-diploma" aria-hidden="true"></i> Emitir certificado</a>
                     </nav>
                 </section>
             </div>
         </main>
     </div>
 
-    <script src="/assets/js/aurora.js"></script>
-    <script src="/assets/js/sidebar.js"></script>
+    <script src="<?= url('/assets/js/aurora.js') ?>"></script>
+    <script src="<?= url('/assets/js/sidebar.js') ?>"></script>
 </body>
 </html>

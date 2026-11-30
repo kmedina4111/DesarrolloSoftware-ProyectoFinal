@@ -74,7 +74,7 @@ $n = fn(?int $v): string => $v === null ? '—' : number_format($v);
                                                 <td><span class="badge badge-<?= htmlspecialchars($e['estado']) ?>"><?= $estados[$e['estado']] ?? htmlspecialchars($e['estado']) ?></span></td>
                                                 <td>
                                                     <div class="row-actions">
-                                                        <a class="icon-btn" href="/src/pages/pagos.php?q=<?= urlencode($e['dni']) ?>" aria-label="Ver pagos de <?= htmlspecialchars($e['nombre']) ?>"><i class="fi fi-rr-eye" aria-hidden="true"></i></a>
+                                                        <a class="icon-btn" href="<?= url('/src/pages/pagos.php') ?>?q=<?= urlencode($e['dni']) ?>" aria-label="Ver pagos de <?= htmlspecialchars($e['nombre']) ?>"><i class="fi fi-rr-eye" aria-hidden="true"></i></a>
                                                         <button type="button" class="icon-btn" data-accion="editar" aria-label="Editar a <?= htmlspecialchars($e['nombre']) ?>"><i class="fi fi-rr-pencil" aria-hidden="true"></i></button>
                                                         <button type="button" class="icon-btn" data-accion="eliminar" aria-label="Dar de baja a <?= htmlspecialchars($e['nombre']) ?>" <?= $e['estado'] === 'inactivo' ? 'disabled' : '' ?>><i class="fi fi-rr-cross-small" aria-hidden="true"></i></button>
                                                     </div>
@@ -96,8 +96,8 @@ $n = fn(?int $v): string => $v === null ? '—' : number_format($v);
                     <h2 id="estudiante-form-title">Nuevo estudiante</h2>
                     <p class="muted">Formulario de registro / edición</p>
 
-                    <form id="estudiante-form" class="form" method="post" action="/src/controllers/add/estudiantes.php"
-                          data-action-editar="/src/controllers/update/estudiantes.php"
+                    <form id="estudiante-form" class="form" method="post" action="<?= url('/src/controllers/add/estudiantes.php') ?>"
+                          data-action-editar="<?= url('/src/controllers/update/estudiantes.php') ?>"
                           data-old="<?= $old ? htmlspecialchars(json_encode($old)) : '' ?>">
                         <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
                         <input type="hidden" name="id" value="">
@@ -130,7 +130,7 @@ $n = fn(?int $v): string => $v === null ? '—' : number_format($v);
     </div>
 
     <dialog id="eliminar-dialog" class="confirm" aria-labelledby="eliminar-title">
-        <form method="post" action="/src/controllers/delete/estudiantes.php">
+        <form method="post" action="<?= url('/src/controllers/delete/estudiantes.php') ?>">
             <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
             <input type="hidden" name="id" value="">
             <div class="confirm-head">
@@ -146,8 +146,8 @@ $n = fn(?int $v): string => $v === null ? '—' : number_format($v);
         </form>
     </dialog>
 
-    <script src="/assets/js/aurora.js"></script>
-    <script src="/assets/js/sidebar.js"></script>
-    <script src="/assets/js/estudiantes.js"></script>
+    <script src="<?= url('/assets/js/aurora.js') ?>"></script>
+    <script src="<?= url('/assets/js/sidebar.js') ?>"></script>
+    <script src="<?= url('/assets/js/estudiantes.js') ?>"></script>
 </body>
 </html>

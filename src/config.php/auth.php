@@ -11,7 +11,7 @@ function usuario_actual(): ?array
 function exigir_login(): void
 {
     if (!usuario_actual()) {
-        header('Location: /index.php', true, 303);
+        header('Location: ' . url('/index.php'), true, 303);
         exit;
     }
 }

@@ -7,7 +7,7 @@ require_once __DIR__ . '/../../models/list/estudiantes.php';
 require_once __DIR__ . '/../../models/delete/estudiantes.php';
 
 exigir_login();
-const PAGINA_ESTUDIANTES = '/src/pages/clientes.php';
+const PAGINA_ESTUDIANTES = BASE . '/src/pages/clientes.php';
 exigir_post(PAGINA_ESTUDIANTES);
 
 $id = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);

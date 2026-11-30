@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../connection/connection.php';
 require_once __DIR__ . '/../../models/update/matriculas.php';
 
 exigir_login();
-const PAGINA_CERTIFICADOS = '/src/pages/certificados.php';
+const PAGINA_CERTIFICADOS = BASE . '/src/pages/certificados.php';
 exigir_post(PAGINA_CERTIFICADOS);
 
 $id = fn(string $k): int => (int) filter_var($_POST[$k] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'default' => 0]]);

@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../models/list/cursos.php';
 require_once __DIR__ . '/../../models/delete/cursos.php';
 
 exigir_login();
-const PAGINA_CURSOS = '/src/pages/cursos.php';
+const PAGINA_CURSOS = BASE . '/src/pages/cursos.php';
 exigir_post(PAGINA_CURSOS);
 
 $db = db();

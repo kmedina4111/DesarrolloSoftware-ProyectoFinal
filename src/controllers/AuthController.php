@@ -5,8 +5,8 @@ require_once __DIR__ . '/../connection/connection.php';
 require_once __DIR__ . '/../models/list/usuarios.php';
 require_once __DIR__ . '/../models/update/usuarios.php';
 
-const PAGINA_LOGIN = '/index.php';
-const PAGINA_DASHBOARD = '/src/pages/overview.php';
+const PAGINA_LOGIN = BASE . '/index.php';
+const PAGINA_DASHBOARD = BASE . '/src/pages/overview.php';
 const ERROR_LOGIN = 'Correo o contraseña incorrectos.';
 
 exigir_post(PAGINA_LOGIN);
