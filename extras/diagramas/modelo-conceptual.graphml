@@ -1,0 +1,870 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
+         xmlns:java="http://www.yworks.com/xml/yfiles-common/1.0/java"
+         xmlns:sys="http://www.yworks.com/xml/yfiles-common/markup/primitives/2.0"
+         xmlns:x="http://www.yworks.com/xml/yfiles-common/markup/2.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns:y="http://www.yworks.com/xml/graphml"
+         xmlns:yed="http://www.yworks.com/xml/yed/3"
+         xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://www.yworks.com/xml/schema/graphml/1.1/ygraphml.xsd">
+  <key for="port" id="d0" yfiles.type="portgraphics"/>
+  <key for="port" id="d1" yfiles.type="portgeometry"/>
+  <key for="port" id="d2" yfiles.type="portuserdata"/>
+  <key attr.name="url" attr.type="string" for="node" id="d3"/>
+  <key attr.name="description" attr.type="string" for="node" id="d4"/>
+  <key for="node" id="d5" yfiles.type="nodegraphics"/>
+  <key for="graphml" id="d6" yfiles.type="resources"/>
+  <key attr.name="url" attr.type="string" for="edge" id="d7"/>
+  <key attr.name="description" attr.type="string" for="edge" id="d8"/>
+  <key for="edge" id="d9" yfiles.type="edgegraphics"/>
+
+  <graph edgedefault="undirected" id="G">
+
+    <!-- ==================== ENTIDADES (RECTANGULOS) ==================== -->
+
+    <node id="ent_usuario">
+      <data key="d4"><![CDATA[Entidad Usuario]]></data>
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="50.0" width="130.0" x="1040.0" y="80.0"/>
+          <y:Fill color="#DBEAFE" transparent="false"/>
+          <y:BorderStyle color="#1E3A8A" type="line" width="2.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#1E3A8A" visible="true">Usuario<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="rectangle"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="ent_estudiante">
+      <data key="d4"><![CDATA[Entidad Estudiante]]></data>
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="50.0" width="130.0" x="240.0" y="410.0"/>
+          <y:Fill color="#DBEAFE" transparent="false"/>
+          <y:BorderStyle color="#1E3A8A" type="line" width="2.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#1E3A8A" visible="true">Estudiante<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="rectangle"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="ent_curso">
+      <data key="d4"><![CDATA[Entidad Curso]]></data>
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="50.0" width="130.0" x="1040.0" y="410.0"/>
+          <y:Fill color="#DBEAFE" transparent="false"/>
+          <y:BorderStyle color="#1E3A8A" type="line" width="2.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#1E3A8A" visible="true">Curso<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="rectangle"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="ent_matricula">
+      <data key="d4"><![CDATA[Entidad Matricula]]></data>
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="50.0" width="130.0" x="640.0" y="155.0"/>
+          <y:Fill color="#DBEAFE" transparent="false"/>
+          <y:BorderStyle color="#1E3A8A" type="line" width="2.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#1E3A8A" visible="true">Matrícula<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="rectangle"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="ent_pago">
+      <data key="d4"><![CDATA[Entidad Pago]]></data>
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="50.0" width="130.0" x="640.0" y="410.0"/>
+          <y:Fill color="#DBEAFE" transparent="false"/>
+          <y:BorderStyle color="#1E3A8A" type="line" width="2.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#1E3A8A" visible="true">Pago<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="rectangle"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="ent_certificado">
+      <data key="d4"><![CDATA[Entidad Certificado]]></data>
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="50.0" width="130.0" x="640.0" y="710.0"/>
+          <y:Fill color="#DBEAFE" transparent="false"/>
+          <y:BorderStyle color="#1E3A8A" type="line" width="2.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#1E3A8A" visible="true">Certificado<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="rectangle"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <!-- ==================== RELACIONES (ROMBOS CHEN) ==================== -->
+
+    <node id="rel_gestiona">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="54.0" width="106.0" x="1052.0" y="240.0"/>
+          <y:Fill color="#FEF3C7" transparent="false"/>
+          <y:BorderStyle color="#B45309" type="line" width="1.5"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#78350F" visible="true">gestiona<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="diamond"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="rel_registra">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="54.0" width="106.0" x="452.0" y="153.0"/>
+          <y:Fill color="#FEF3C7" transparent="false"/>
+          <y:BorderStyle color="#B45309" type="line" width="1.5"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#78350F" visible="true">registra<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="diamond"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="rel_incluye">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="54.0" width="106.0" x="852.0" y="153.0"/>
+          <y:Fill color="#FEF3C7" transparent="false"/>
+          <y:BorderStyle color="#B45309" type="line" width="1.5"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#78350F" visible="true">incluye<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="diamond"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="rel_realiza">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="54.0" width="106.0" x="452.0" y="408.0"/>
+          <y:Fill color="#FEF3C7" transparent="false"/>
+          <y:BorderStyle color="#B45309" type="line" width="1.5"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#78350F" visible="true">realiza<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="diamond"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="rel_cubre">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="54.0" width="106.0" x="852.0" y="408.0"/>
+          <y:Fill color="#FEF3C7" transparent="false"/>
+          <y:BorderStyle color="#B45309" type="line" width="1.5"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#78350F" visible="true">cubre<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="diamond"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="rel_obtiene">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="54.0" width="106.0" x="452.0" y="708.0"/>
+          <y:Fill color="#FEF3C7" transparent="false"/>
+          <y:BorderStyle color="#B45309" type="line" width="1.5"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#78350F" visible="true">obtiene<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="diamond"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="rel_acredita">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="54.0" width="106.0" x="852.0" y="708.0"/>
+          <y:Fill color="#FEF3C7" transparent="false"/>
+          <y:BorderStyle color="#B45309" type="line" width="1.5"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#78350F" visible="true">acredita<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="diamond"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <!-- ==================== ATRIBUTOS: USUARIO (OVALOS) ==================== -->
+
+    <node id="att_u_id">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="90.0" x="900.0" y="-20.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" underlinedText="true" visible="true">id<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_u_nombre">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="90.0" x="1005.0" y="-20.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">nombre<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_u_correo">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="90.0" x="1110.0" y="-20.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">correo<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_u_pass">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="105.0" x="1215.0" y="-20.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">contraseña<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_u_rol">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="90.0" x="1250.0" y="30.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">rol<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_u_activo">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="90.0" x="1250.0" y="80.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">activo<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_u_creado">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="90.0" x="1250.0" y="130.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">creado<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <!-- ==================== ATRIBUTOS: ESTUDIANTE ==================== -->
+
+    <node id="att_e_id">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="90.0" x="40.0" y="230.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" underlinedText="true" visible="true">id<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_e_dni">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="90.0" x="40.0" y="290.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">dni<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_e_nombre">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="90.0" x="40.0" y="350.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">nombre<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_e_correo">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="90.0" x="40.0" y="410.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">correo<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_e_celular">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="90.0" x="40.0" y="470.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">celular<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_e_estado">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="90.0" x="40.0" y="530.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">estado<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_e_registro">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="90.0" x="40.0" y="590.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">registro<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <!-- ==================== ATRIBUTOS: CURSO ==================== -->
+
+    <node id="att_c_id">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="100.0" x="1260.0" y="210.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" underlinedText="true" visible="true">id<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_c_nombre">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="100.0" x="1260.0" y="268.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">nombre<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_c_desc">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="100.0" x="1260.0" y="326.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">descripción<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_c_mod">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="100.0" x="1260.0" y="384.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">modalidad<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_c_sem">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="100.0" x="1260.0" y="442.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">semanas<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_c_costo">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="100.0" x="1260.0" y="500.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">costo<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_c_cupo">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="100.0" x="1260.0" y="558.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">cupo<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_c_activo">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="100.0" x="1260.0" y="616.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">activo<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <!-- ==================== ATRIBUTOS: MATRICULA ==================== -->
+
+    <node id="att_m_id">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="90.0" x="555.0" y="55.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" underlinedText="true" visible="true">id<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_m_fecha">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="90.0" x="660.0" y="55.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">fecha<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_m_aprobado">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="90.0" x="765.0" y="55.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">aprobado<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <!-- ==================== ATRIBUTOS: PAGO ==================== -->
+
+    <node id="att_p_id">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="88.0" x="505.0" y="305.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" underlinedText="true" visible="true">id<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_p_ref">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="88.0" x="605.0" y="305.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">ref<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_p_monto">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="88.0" x="705.0" y="305.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">monto<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_p_metodo">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="88.0" x="805.0" y="305.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">método<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_p_fecha">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="95.0" x="545.0" y="535.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">fecha<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_p_comp">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="105.0" x="652.0" y="535.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">comprobante<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_p_estado">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="95.0" x="770.0" y="535.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">estado<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <!-- ==================== ATRIBUTOS: CERTIFICADO ==================== -->
+
+    <node id="att_cert_id">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="88.0" x="455.0" y="830.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" underlinedText="true" visible="true">id<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_cert_codigo">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="88.0" x="558.0" y="830.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">código<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_cert_fecha">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="88.0" x="661.0" y="830.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">fecha<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_cert_estado">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="88.0" x="764.0" y="830.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">estado<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <node id="att_cert_pdf">
+      <data key="d5">
+        <y:ShapeNode>
+          <y:Geometry height="34.0" width="88.0" x="867.0" y="830.0"/>
+          <y:Fill color="#F0FDF4" transparent="false"/>
+          <y:BorderStyle color="#15803D" type="line" width="1.2"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">pdf<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:Shape type="ellipse"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+
+    <!-- ==================== ENLACES: ENTIDADES <-> RELACIONES (CON CARDINALIDADES) ==================== -->
+
+    <edge id="e_u_gest" source="ent_usuario" target="rel_gestiona">
+      <data key="d9">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#1E3A8A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A8A" visible="true">1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+
+    <edge id="e_gest_c" source="rel_gestiona" target="ent_curso">
+      <data key="d9">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#1E3A8A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A8A" visible="true">N</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+
+    <edge id="e_est_reg" source="ent_estudiante" target="rel_registra">
+      <data key="d9">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#1E3A8A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A8A" visible="true">1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+
+    <edge id="e_reg_mat" source="rel_registra" target="ent_matricula">
+      <data key="d9">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#1E3A8A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A8A" visible="true">N</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+
+    <edge id="e_mat_inc" source="ent_matricula" target="rel_incluye">
+      <data key="d9">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#1E3A8A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A8A" visible="true">N</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+
+    <edge id="e_inc_cur" source="rel_incluye" target="ent_curso">
+      <data key="d9">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#1E3A8A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A8A" visible="true">1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+
+    <edge id="e_est_real" source="ent_estudiante" target="rel_realiza">
+      <data key="d9">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#1E3A8A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A8A" visible="true">1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+
+    <edge id="e_real_pag" source="rel_realiza" target="ent_pago">
+      <data key="d9">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#1E3A8A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A8A" visible="true">N</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+
+    <edge id="e_pag_cub" source="ent_pago" target="rel_cubre">
+      <data key="d9">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#1E3A8A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A8A" visible="true">N</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+
+    <edge id="e_cub_cur" source="rel_cubre" target="ent_curso">
+      <data key="d9">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#1E3A8A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A8A" visible="true">1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+
+    <edge id="e_est_obt" source="ent_estudiante" target="rel_obtiene">
+      <data key="d9">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#1E3A8A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A8A" visible="true">1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+
+    <edge id="e_obt_cert" source="rel_obtiene" target="ent_certificado">
+      <data key="d9">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#1E3A8A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A8A" visible="true">N</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+
+    <edge id="e_cert_acr" source="ent_certificado" target="rel_acredita">
+      <data key="d9">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#1E3A8A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A8A" visible="true">N</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+
+    <edge id="e_acr_cur" source="rel_acredita" target="ent_curso">
+      <data key="d9">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#1E3A8A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A8A" visible="true">1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+
+    <!-- ==================== ENLACES: ENTIDADES <-> ATRIBUTOS ==================== -->
+
+    <!-- Usuario -->
+    <edge id="ea_u_1" source="ent_usuario" target="att_u_id"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_u_2" source="ent_usuario" target="att_u_nombre"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_u_3" source="ent_usuario" target="att_u_correo"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_u_4" source="ent_usuario" target="att_u_pass"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_u_5" source="ent_usuario" target="att_u_rol"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_u_6" source="ent_usuario" target="att_u_activo"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_u_7" source="ent_usuario" target="att_u_creado"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+
+    <!-- Estudiante -->
+    <edge id="ea_e_1" source="ent_estudiante" target="att_e_id"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_e_2" source="ent_estudiante" target="att_e_dni"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_e_3" source="ent_estudiante" target="att_e_nombre"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_e_4" source="ent_estudiante" target="att_e_correo"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_e_5" source="ent_estudiante" target="att_e_celular"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_e_6" source="ent_estudiante" target="att_e_estado"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_e_7" source="ent_estudiante" target="att_e_registro"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+
+    <!-- Curso -->
+    <edge id="ea_c_1" source="ent_curso" target="att_c_id"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_c_2" source="ent_curso" target="att_c_nombre"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_c_3" source="ent_curso" target="att_c_desc"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_c_4" source="ent_curso" target="att_c_mod"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_c_5" source="ent_curso" target="att_c_sem"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_c_6" source="ent_curso" target="att_c_costo"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_c_7" source="ent_curso" target="att_c_cupo"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_c_8" source="ent_curso" target="att_c_activo"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+
+    <!-- Matricula -->
+    <edge id="ea_m_1" source="ent_matricula" target="att_m_id"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_m_2" source="ent_matricula" target="att_m_fecha"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_m_3" source="ent_matricula" target="att_m_aprobado"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+
+    <!-- Pago -->
+    <edge id="ea_p_1" source="ent_pago" target="att_p_id"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_p_2" source="ent_pago" target="att_p_ref"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_p_3" source="ent_pago" target="att_p_monto"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_p_4" source="ent_pago" target="att_p_metodo"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_p_5" source="ent_pago" target="att_p_fecha"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_p_6" source="ent_pago" target="att_p_comp"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_p_7" source="ent_pago" target="att_p_estado"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+
+    <!-- Certificado -->
+    <edge id="ea_cert_1" source="ent_certificado" target="att_cert_id"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_cert_2" source="ent_certificado" target="att_cert_codigo"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_cert_3" source="ent_certificado" target="att_cert_fecha"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_cert_4" source="ent_certificado" target="att_cert_estado"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+    <edge id="ea_cert_5" source="ent_certificado" target="att_cert_pdf"><data key="d9"><y:PolyLineEdge><y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/><y:LineStyle color="#64748B" type="line" width="1.0"/><y:Arrows source="none" target="none"/><y:BendStyle smoothed="false"/></y:PolyLineEdge></data></edge>
+
+  </graph>
+  <data key="d6">
+    <y:Resources/>
+  </data>
+</graphml>

@@ -6,8 +6,9 @@
         el.addEventListener('change', () => filtros.requestSubmit());
     });
 
-    // 2. Formulario lateral
+    // 2. Formulario lateral: "emitir" envía al controlador add; "regenerar" al controlador update
     const form = document.getElementById('certificado-form');
+    const aprobarForm = document.getElementById('aprobar-form');
     const title = document.getElementById('certificado-form-title');
     const sub = document.getElementById('certificado-form-sub');
     const label = form.querySelector('.btn-label');
@@ -16,6 +17,8 @@
     const previewText = preview.textContent;
     const reqPago = document.getElementById('req-pago');
     const reqAprobado = document.getElementById('req-aprobado');
+    const actionNuevo = form.getAttribute('action');
+    const actionEditar = form.dataset.actionEditar;
     const requisitos = JSON.parse(form.dataset.requisitos || '{}');
 
     const setReq = (el, texto, valor) => {
@@ -26,10 +29,22 @@
 
     // Solo se puede emitir con pago validado y curso aprobado (el servidor debe comprobarlo también)
     const checkRequisitos = () => {
-        const r = requisitos[`${form.elements.estudiante_id.value}-${form.elements.curso_id.value}`];
+        const eid = form.elements.estudiante_id.value;
+        const cid = form.elements.curso_id.value;
+        const modoRegenerar = form.elements.accion.value === 'regenerar';
+        const parElegido = Boolean(eid && cid);
+        const r = parElegido ? (requisitos[`${eid}-${cid}`] || { pago: false, aprobado: false }) : null;
+
         setReq(reqPago, 'Pago validado', r?.pago);
         setReq(reqAprobado, 'Curso aprobado', r?.aprobado);
-        submit.disabled = !(r?.pago && r?.aprobado);
+        submit.disabled = modoRegenerar ? false : !(r?.pago && r?.aprobado);
+
+        if (aprobarForm) {
+            const mostrarAprobar = !modoRegenerar && Boolean(r?.pago && !r?.aprobado);
+            aprobarForm.hidden = !mostrarAprobar;
+            aprobarForm.elements.estudiante_id.value = mostrarAprobar ? eid : '';
+            aprobarForm.elements.curso_id.value = mostrarAprobar ? cid : '';
+        }
     };
 
     form.elements.estudiante_id.addEventListener('change', checkRequisitos);
@@ -40,9 +55,36 @@
         tr?.classList.add('is-selected');
     };
 
-    // Después de un reset el formulario vuelve a "emitir" (los campos recuperan su valor original)
+    const cargarRegenerar = (cert, tr = null) => {
+        form.reset();
+        setTimeout(() => {
+            form.action = actionEditar;
+            form.elements.id.value = cert.id;
+            form.elements.estudiante_id.value = cert.estudiante_id;
+            form.elements.curso_id.value = cert.curso_id;
+            form.elements.estudiante_id.disabled = true;
+            form.elements.curso_id.disabled = true;
+            if (cert.fecha) form.elements.fecha.value = cert.fecha;
+            form.elements.accion.value = 'regenerar';
+            title.textContent = 'Regenerar certificado';
+            sub.textContent = `Certificado seleccionado: ${cert.codigo}`;
+            label.textContent = 'Regenerar certificado';
+            preview.textContent = cert.codigo;
+            selectRow(tr);
+            checkRequisitos();
+            form.elements.fecha.focus();
+        });
+    };
+
+    // Después de un reset el formulario vuelve a "emitir". reset() no restaura los input hidden
+    // (asignarles .value cambia también su valor por defecto), así que se limpian a mano.
     form.addEventListener('reset', () => {
-        title.textContent = 'Emitir / editar certificado';
+        form.elements.id.value = '';
+        form.elements.accion.value = 'emitir';
+        form.action = actionNuevo;
+        form.elements.estudiante_id.disabled = false;
+        form.elements.curso_id.disabled = false;
+        title.textContent = 'Emitir certificado';
         sub.textContent = 'Requiere pago validado y curso aprobado';
         label.textContent = 'Emitir certificado';
         preview.textContent = previewText;
@@ -54,6 +96,19 @@
         form.reset();
         form.elements.estudiante_id.focus();
     });
+
+    // Si el último envío falló o se acaba de aprobar un curso, vuelve a llenar el formulario desde data-old
+    if (form.dataset.old) {
+        const old = JSON.parse(form.dataset.old);
+        if (old.id && old.accion === 'regenerar') {
+            cargarRegenerar(old);
+        } else {
+            if (old.estudiante_id) form.elements.estudiante_id.value = old.estudiante_id;
+            if (old.curso_id) form.elements.curso_id.value = old.curso_id;
+            if (old.fecha) form.elements.fecha.value = old.fecha;
+            checkRequisitos();
+        }
+    }
 
     // 3. Acciones de cada fila (los datos vienen en data-certificado)
     const dialog = document.getElementById('anular-dialog');
@@ -67,25 +122,12 @@
 
         if (btn.dataset.accion === 'anular') {
             dialog.querySelector('input[name="id"]').value = cert.id;
-            dialogText.textContent = `Se revocará el certificado ${cert.codigo} de ${cert.estudiante}.`;
+            dialogText.textContent = `Se anulará el certificado ${cert.codigo} de ${cert.estudiante}.`;
             dialog.showModal();
             return;
         }
 
         // Regenerar: mismo estudiante y curso, nueva fecha de emisión
-        form.reset();
-        setTimeout(() => {
-            form.elements.id.value = cert.id;
-            form.elements.estudiante_id.value = cert.estudiante_id;
-            form.elements.curso_id.value = cert.curso_id;
-            form.elements.accion.value = 'regenerar';
-            title.textContent = 'Regenerar certificado';
-            sub.textContent = `Certificado seleccionado: ${cert.codigo}`;
-            label.textContent = 'Regenerar certificado';
-            preview.textContent = cert.codigo;
-            selectRow(tr);
-            checkRequisitos();
-            form.elements.fecha.focus();
-        });
+        cargarRegenerar(cert, tr);
     });
 })();

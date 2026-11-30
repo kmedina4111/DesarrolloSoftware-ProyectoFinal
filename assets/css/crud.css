@@ -1,5 +1,6 @@
 /* Páginas CRUD del panel (pagos, estudiantes, ...): rejilla tabla + formulario lateral, filtros, paginación y confirmación */
 .notice { @apply flex items-center gap-2 mx-5 lg:mx-10 mt-5 px-3 py-2.5 rounded-xl bg-celeste/80 backdrop-blur-sm border border-white/70 text-[13px]; }
+.notice-error { @apply bg-error-bg/80 text-error; }
 .sub { @apply block text-[11px] text-ink-2; }
 .counts { @apply flex flex-wrap items-center gap-1 mt-2; }
 .counts .muted { @apply ml-2 text-xs; }
@@ -37,7 +38,7 @@
 .side-form > .muted { @apply mt-1 text-[11px]; }
 .form { @apply flex flex-col mt-4; }
 .form label { @apply mb-1.5 text-xs text-ink-2; }
-.form select, .form input:not([type="file"]) { @apply w-full h-8 mb-4 px-3 bg-soft border border-line rounded-lg text-[13px] text-ink focus:outline-2 focus:outline-violeta; }
+.form select, .form input:not([type="file"]):not([type="checkbox"]) { @apply w-full h-8 mb-4 px-3 bg-soft border border-line rounded-lg text-[13px] text-ink focus:outline-2 focus:outline-violeta; }
 .form-row { @apply grid grid-cols-2 gap-3; }
 .form-actions { @apply grid grid-cols-2 gap-3 mt-1; }
 .form-actions .btn { @apply justify-center h-9; }
@@ -48,3 +49,10 @@
 .confirm-head h2 { @apply text-[15px] font-bold; }
 .confirm-icon { @apply grid place-items-center size-8 rounded-full bg-durazno font-bold; }
 .confirm .sub { @apply mt-2 mb-5 text-xs; }
+
+/* Menú desplegable de exportación (Excel / PDF) */
+.export-menu { @apply relative; }
+.export-menu > summary { list-style: none; }
+.export-menu > summary::-webkit-details-marker { display: none; }
+.export-dropdown { @apply absolute right-0 z-20 mt-1.5 min-w-52 p-1.5 bg-white border border-line rounded-xl shadow-lg flex flex-col gap-0.5; }
+.export-dropdown a { @apply flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] text-ink hover:bg-soft focus-visible:outline-2 focus-visible:outline-violeta; }

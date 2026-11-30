@@ -1,0 +1,35 @@
+/* Reporte imprimible / Guardar PDF (src/pages/reporte.php) en A4 horizontal */
+body.report-page { @apply min-h-screen bg-canvas text-ink font-sans text-xs; }
+
+.print-bar { @apply sticky top-0 z-20 flex items-center justify-between gap-4 px-6 py-3 bg-white/85 backdrop-blur-md border-b border-line; }
+.print-bar-meta { @apply text-sm font-bold text-ink-2; }
+.report-btn { @apply inline-flex items-center gap-2 h-9 px-4 bg-white border border-line rounded-lg text-[13px] font-bold text-ink cursor-pointer hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violeta; }
+.report-btn-dark { @apply bg-ink border-ink text-white hover:bg-[#343a40]; }
+
+.report-sheet { @apply max-w-[1200px] mx-auto my-6 p-6 sm:p-8 bg-white border border-line rounded-2xl shadow-[0_12px_32px_rgba(30,30,30,0.06)]; }
+.report-head { @apply flex flex-wrap items-center justify-between gap-4 pb-4 mb-5 border-b border-line; }
+.report-title-block { @apply text-right; }
+.report-title-block h1 { @apply text-lg font-bold text-ink; }
+.report-title-block p { @apply mt-0.5 text-xs text-ink-2; }
+
+.report-table { @apply w-full border-collapse text-left; }
+.report-table th { @apply px-3 py-2 bg-soft border-b border-line text-[11px] font-bold text-ink-2 uppercase tracking-wide; }
+.report-table td { @apply px-3 py-2 border-b border-mist text-xs text-ink align-top; }
+.report-table tbody tr:nth-child(even) td { @apply bg-soft/40; }
+
+.report-no-rows { @apply py-10 text-center text-sm text-ink-2; }
+.report-empty { @apply flex flex-col items-center justify-center gap-4 min-h-screen p-8 text-center; }
+.report-empty h1 { @apply text-2xl font-bold; }
+
+@page {
+    size: A4 landscape;
+    margin: 12mm;
+}
+
+@media print {
+    body.report-page { @apply bg-white m-0 p-0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .print-bar { @apply hidden; }
+    .report-sheet { @apply max-w-none m-0 p-0 border-0 rounded-none shadow-none; }
+    .report-table thead { display: table-header-group; }
+    .report-table tr { break-inside: avoid; }
+}

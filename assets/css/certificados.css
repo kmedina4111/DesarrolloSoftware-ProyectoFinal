@@ -13,3 +13,5 @@
 .code-preview { @apply flex flex-col items-center gap-1 mb-5 p-3 bg-soft/75 border border-dashed border-ink-4 rounded-xl text-center; }
 .code-preview strong { @apply text-lg tracking-wide tabular-nums; }
 .form-actions .btn:disabled { @apply opacity-40 cursor-not-allowed; }
+.aprobar-form { @apply mt-3 pt-3 border-t border-canvas; }
+.aprobar-btn { @apply w-full justify-center bg-menta/60 border-menta text-ink hover:bg-menta; }

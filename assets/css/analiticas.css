@@ -1,0 +1,37 @@
+/* Analíticas (src/pages/analiticas.php) */
+.analytics-grid { @apply grid gap-5 px-5 lg:px-10 pb-10 xl:grid-cols-2; }
+.panel-wide { @apply xl:col-span-2; }
+.panel-full { @apply xl:col-span-2; }
+
+/* Gráfico de barras mensuales en Canvas */
+.chart-wrap { @apply relative w-full h-64; }
+.chart-wrap canvas { @apply block w-full h-full; }
+
+/* Listas con barras de progreso */
+.metric-list { @apply flex flex-col gap-4; }
+.metric-row { @apply flex items-center justify-between gap-3 mb-1.5 text-[13px]; }
+.metric-list progress { @apply w-full h-2 rounded-full overflow-hidden appearance-none bg-mist; }
+.metric-list progress::-webkit-progress-bar { @apply bg-mist; }
+.metric-list progress::-webkit-progress-value { background: var(--bar, var(--color-violeta)); @apply rounded-full; }
+.metric-list progress::-moz-progress-bar { background: var(--bar, var(--color-violeta)); @apply rounded-full; }
+.metric-list li:nth-child(4n+2) { --bar: var(--color-azul); }
+.metric-list li:nth-child(4n+3) { --bar: var(--color-naranja); }
+.metric-list li:nth-child(4n+4) { --bar: var(--color-verde); }
+
+.dist-cols { @apply grid gap-6 sm:grid-cols-2; }
+.dist-title { @apply mb-3 text-xs font-bold uppercase tracking-wide text-ink-2; }
+
+.table-scroll { @apply overflow-x-auto; }
+.inline-bar { @apply flex items-center gap-3; }
+.inline-bar progress { @apply w-20 h-1.5 rounded-full overflow-hidden appearance-none bg-mist; }
+.inline-bar progress::-webkit-progress-bar { @apply bg-mist; }
+.inline-bar progress::-webkit-progress-value { background: var(--color-violeta); @apply rounded-full; }
+.inline-bar progress::-moz-progress-bar { background: var(--color-violeta); @apply rounded-full; }
+
+@media print {
+    body.dashboard { @apply p-0 bg-white; }
+    .aurora, .sidebar, .topbar, .tabs, .page-actions { @apply hidden; }
+    .shell { @apply block border-0 shadow-none bg-white; }
+    .content { @apply m-0 border-0 bg-white; }
+    .panel { break-inside: avoid; }
+}

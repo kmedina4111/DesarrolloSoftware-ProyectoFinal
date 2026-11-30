@@ -1,0 +1,48 @@
+/* Certificado imprimible (src/pages/certificado.php) en A4 horizontal */
+body.cert-page { @apply min-h-screen bg-canvas text-ink font-sans; }
+
+.print-bar { @apply sticky top-0 z-20 flex items-center justify-between gap-4 px-6 py-3 bg-white/85 backdrop-blur-md border-b border-line; }
+.print-bar-code { @apply text-sm font-bold tabular-nums text-ink-2; }
+.cert-btn { @apply inline-flex items-center gap-2 h-9 px-4 bg-white border border-line rounded-lg text-[13px] font-bold text-ink cursor-pointer hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violeta; }
+.cert-btn-dark { @apply bg-ink border-ink text-white hover:bg-[#343a40]; }
+
+.cert-stage { @apply flex items-center justify-center p-6 sm:p-10; }
+.sheet { @apply relative w-[297mm] max-w-full aspect-[297/210] bg-white border border-line rounded-2xl shadow-[0_20px_50px_rgba(30,30,30,0.08)] p-8 sm:p-10 overflow-hidden; }
+.sheet-frame { @apply relative flex flex-col justify-between h-full p-8 sm:p-10 border-2 border-lila rounded-xl bg-gradient-to-br from-lila/20 via-white to-celeste/20; }
+
+.anulado-banner { @apply absolute inset-0 z-10 flex items-center justify-center pointer-events-none text-7xl sm:text-8xl font-bold tracking-[0.25em] text-error/25 -rotate-12; }
+.sheet.is-anulado .sheet-code strong { @apply line-through text-error; }
+
+.sheet-head { @apply flex items-center justify-between gap-4 border-b border-line pb-4; }
+.sheet-kicker { @apply text-xs font-bold uppercase tracking-[0.22em] text-violeta; }
+
+.sheet-body { @apply flex flex-col items-center justify-center text-center my-auto py-4; }
+.sheet-lead { @apply text-sm text-ink-2; }
+.sheet-student { @apply mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-ink; }
+.sheet-dni { @apply mt-1 mb-6 text-sm text-ink-2 tabular-nums; }
+.sheet-course { @apply mt-2 text-2xl sm:text-3xl font-bold text-ink; }
+.sheet-meta { @apply mt-2 text-sm text-ink-2; }
+
+.sheet-foot { @apply flex items-end justify-between gap-6 border-t border-line pt-5 text-xs text-ink-2; }
+.sheet-sign { @apply w-60 text-center; }
+.sign-line { @apply block h-px mb-2 bg-ink-3; }
+.sign-title { @apply font-bold text-ink; }
+.sign-org { @apply text-ink-2; }
+.sheet-details { @apply text-right space-y-1; }
+.sheet-code strong { @apply text-sm text-ink tabular-nums; }
+
+.cert-not-found { @apply flex flex-col items-center justify-center gap-4 min-h-screen p-8 text-center; }
+.cert-not-found h1 { @apply text-2xl font-bold; }
+.cert-not-found p { @apply text-sm text-ink-2; }
+
+@page {
+    size: A4 landscape;
+    margin: 0;
+}
+
+@media print {
+    body.cert-page { @apply bg-white m-0 p-0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .print-bar { @apply hidden; }
+    .cert-stage { @apply block p-0 m-0; }
+    .sheet { @apply w-[297mm] h-[210mm] max-w-none m-0 border-0 rounded-none shadow-none; }
+}

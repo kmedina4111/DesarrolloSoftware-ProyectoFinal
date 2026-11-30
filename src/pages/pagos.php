@@ -1,35 +1,18 @@
 <?php
-// shortcut: sin base de datos todavía; las listas quedan vacías y los POST no se guardan hasta conectar src/connection/connection.php
-$estados = ['pendiente' => 'Pendiente', 'validado' => 'Validado', 'anulado' => 'Anulado'];
-$metodos = ['transferencia' => 'Transferencia', 'yape' => 'Yape', 'plin' => 'Plin', 'tarjeta' => 'Tarjeta', 'efectivo' => 'Efectivo'];
-$clientes = []; // [['id' => 0, 'nombre' => '', 'dni' => ''], ...]
-$cursos = [];   // [['id' => 0, 'nombre' => ''], ...]
-$pagos = [];    // [['id' => 0, 'ref' => 'REF-0001', 'cliente_id' => 0, 'cliente' => '', 'dni' => '', 'curso_id' => 0, 'curso' => '',
-                //   'monto' => 0.0, 'metodo' => 'yape', 'fecha' => 'AAAA-MM-DD', 'comprobante' => '/ruta.pdf', 'estado' => 'pendiente'], ...]
-$conteo = ['pendiente' => null, 'validado' => null, 'anulado' => null];
-$total_mes = null;
-$total = 0;
-$por_pagina = 10;
-
-// Filtros de la URL: solo se aceptan textos (un ?estado[]=x no debe romper la página)
-$filtro = fn(string $k): string => is_string($_GET[$k] ?? null) ? trim($_GET[$k]) : '';
-$paginas = max(1, (int) ceil($total / $por_pagina));
-$pagina = min($paginas, max(1, (int) $filtro('pagina')));
-
-$aviso = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' ? 'Todavía no se guardan pagos: falta conectar la base de datos.' : null;
+require_once __DIR__ . '/../config.php/auth.php';
+exigir_login();
+// Datos de la página (lista, filtros, totales, opciones, mensaje): ver src/controllers/list/pagos.php
+// El formulario envía a src/controllers/add/pagos.php (registrar) o update/pagos.php (editar / validar);
+// el diálogo de anulación a delete/pagos.php. Los comprobantes se ven con list/comprobante.php.
+require __DIR__ . '/../controllers/list/pagos.php';
 $selected = fn(string $a, string $b): string => $a === $b ? 'selected' : '';
+$hoy = date('Y-m-d');
 ?>
 <!doctype html>
 <html lang="es">
 <?php $title = 'Pagos'; $styles = ['layout', 'crud', 'pagos']; include __DIR__ . '/../modules/head.php'; ?>
 <body class="dashboard">
-    <div class="aurora" aria-hidden="true">
-        <span class="orb orb-a"></span>
-        <span class="orb orb-b"></span>
-        <span class="orb orb-c"></span>
-        <span class="orb orb-d"></span>
-        <span id="orb-cursor" class="orb orb-cursor"></span>
-    </div>
+    <?php include __DIR__ . '/../modules/aurora.php'; ?>
 
     <div class="shell">
         <?php $active = 'pagos'; include __DIR__ . '/../modules/sidebar.php'; ?>
@@ -48,13 +31,15 @@ $selected = fn(string $a, string $b): string => $a === $b ? 'selected' : '';
                     </ul>
                 </div>
                 <div class="page-actions">
-                    <button type="button" class="btn"><i class="fi fi-rr-download" aria-hidden="true"></i> Exportar reporte (PDF/Excel)</button>
+                    <?php $modulo_export = 'pagos'; include __DIR__ . '/../modules/export-menu.php'; ?>
                     <button id="nuevo-pago" type="button" class="btn btn-dark"><i class="fi fi-rr-plus" aria-hidden="true"></i> Registrar pago</button>
                 </div>
             </div>
 
-            <?php if ($aviso): ?>
-                <p class="notice" role="status"><i class="fi fi-rr-info" aria-hidden="true"></i> <?= $aviso ?></p>
+            <?php if ($flash): $es_error = $flash['tipo'] === 'error'; ?>
+                <p class="notice <?= $es_error ? 'notice-error' : '' ?>" role="<?= $es_error ? 'alert' : 'status' ?>">
+                    <i class="fi <?= $es_error ? 'fi-rr-exclamation' : 'fi-rr-check-circle' ?>" aria-hidden="true"></i> <?= htmlspecialchars($flash['msg']) ?>
+                </p>
             <?php endif; ?>
 
             <div class="crud">
@@ -94,14 +79,14 @@ $selected = fn(string $a, string $b): string => $a === $b ? 'selected' : '';
                                     <tbody id="pagos-tabla">
                                         <?php foreach ($pagos as $p): ?>
                                             <tr data-pago="<?= htmlspecialchars(json_encode($p)) ?>">
-                                                <td><?= htmlspecialchars($p['cliente']) ?><span class="sub">DNI <?= htmlspecialchars($p['dni']) ?></span></td>
+                                                <td><?= htmlspecialchars($p['estudiante']) ?><span class="sub"><?= htmlspecialchars($p['ref']) ?> · DNI <?= htmlspecialchars($p['dni']) ?></span></td>
                                                 <td class="muted"><?= htmlspecialchars($p['curso']) ?></td>
-                                                <td>S/ <?= number_format($p['monto'], 2) ?></td>
+                                                <td>S/ <?= number_format((float) $p['monto'], 2) ?></td>
                                                 <td class="muted"><?= htmlspecialchars($metodos[$p['metodo']] ?? $p['metodo']) ?></td>
                                                 <td class="muted"><?= htmlspecialchars(date('d/m/Y', strtotime($p['fecha']))) ?></td>
                                                 <td>
                                                     <?php if ($p['comprobante']): ?>
-                                                        <a class="file-link" href="<?= htmlspecialchars($p['comprobante']) ?>" target="_blank" rel="noopener">
+                                                        <a class="file-link" href="/src/controllers/list/comprobante.php?id=<?= (int) $p['id'] ?>" target="_blank" rel="noopener">
                                                             <i class="fi fi-rr-document" aria-hidden="true"></i> Ver <?= htmlspecialchars(strtoupper(pathinfo($p['comprobante'], PATHINFO_EXTENSION))) ?>
                                                         </a>
                                                     <?php else: ?>—<?php endif; ?>
@@ -110,7 +95,7 @@ $selected = fn(string $a, string $b): string => $a === $b ? 'selected' : '';
                                                 <td>
                                                     <div class="row-actions">
                                                         <button type="button" class="icon-btn" data-accion="validar" aria-label="Validar pago <?= htmlspecialchars($p['ref']) ?>" <?= $p['estado'] === 'pendiente' ? '' : 'disabled' ?>><i class="fi fi-rr-check" aria-hidden="true"></i></button>
-                                                        <button type="button" class="icon-btn" data-accion="editar" aria-label="Editar pago <?= htmlspecialchars($p['ref']) ?>"><i class="fi fi-rr-pencil" aria-hidden="true"></i></button>
+                                                        <button type="button" class="icon-btn" data-accion="editar" aria-label="Editar pago <?= htmlspecialchars($p['ref']) ?>" <?= $p['estado'] === 'anulado' ? 'disabled' : '' ?>><i class="fi fi-rr-pencil" aria-hidden="true"></i></button>
                                                         <button type="button" class="icon-btn" data-accion="anular" aria-label="Anular pago <?= htmlspecialchars($p['ref']) ?>" <?= $p['estado'] === 'anulado' ? 'disabled' : '' ?>><i class="fi fi-rr-ban" aria-hidden="true"></i></button>
                                                     </div>
                                                 </td>
@@ -128,23 +113,26 @@ $selected = fn(string $a, string $b): string => $a === $b ? 'selected' : '';
                 </div>
 
                 <aside class="card side-form" aria-labelledby="pago-form-title">
-                    <h2 id="pago-form-title">Registrar / validar pago</h2>
+                    <h2 id="pago-form-title">Registrar pago</h2>
                     <p id="pago-form-sub" class="muted">Nuevo pago</p>
 
-                    <form id="pago-form" class="form" method="post" enctype="multipart/form-data">
+                    <form id="pago-form" class="form" method="post" enctype="multipart/form-data" action="/src/controllers/add/pagos.php"
+                          data-action-editar="/src/controllers/update/pagos.php"
+                          data-old="<?= $old ? htmlspecialchars(json_encode($old)) : '' ?>">
+                        <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
                         <input type="hidden" name="id" value="">
                         <input type="hidden" name="accion" value="registrar">
 
-                        <label for="cliente_id">Cliente</label>
-                        <select id="cliente_id" name="cliente_id" required>
-                            <option value="">Selecciona un cliente</option>
-                            <?php foreach ($clientes as $c): ?><option value="<?= (int) $c['id'] ?>"><?= htmlspecialchars($c['nombre'] . ' - ' . $c['dni']) ?></option><?php endforeach; ?>
+                        <label for="estudiante_id">Estudiante</label>
+                        <select id="estudiante_id" name="estudiante_id" required>
+                            <option value="">Selecciona un estudiante</option>
+                            <?php foreach ($estudiantes as $e): ?><option value="<?= (int) $e['id'] ?>"><?= htmlspecialchars($e['nombre'] . ' - ' . $e['dni']) ?><?= $e['estado'] === 'inactivo' ? ' (inactivo)' : '' ?></option><?php endforeach; ?>
                         </select>
 
                         <label for="curso_id">Curso</label>
                         <select id="curso_id" name="curso_id" required>
                             <option value="">Selecciona un curso</option>
-                            <?php foreach ($cursos as $c): ?><option value="<?= (int) $c['id'] ?>"><?= htmlspecialchars($c['nombre']) ?></option><?php endforeach; ?>
+                            <?php foreach ($cursos as $c): ?><option value="<?= (int) $c['id'] ?>" data-costo="<?= htmlspecialchars($c['costo']) ?>"><?= htmlspecialchars($c['nombre']) ?><?= $c['activo'] ? '' : ' (desactivado)' ?></option><?php endforeach; ?>
                         </select>
 
                         <div class="form-row">
@@ -154,7 +142,7 @@ $selected = fn(string $a, string $b): string => $a === $b ? 'selected' : '';
                             </div>
                             <div>
                                 <label for="fecha">Fecha</label>
-                                <input id="fecha" name="fecha" type="date" required>
+                                <input id="fecha" name="fecha" type="date" value="<?= $hoy ?>" max="<?= $hoy ?>" required>
                             </div>
                         </div>
 
@@ -169,14 +157,14 @@ $selected = fn(string $a, string $b): string => $a === $b ? 'selected' : '';
                             <i class="fi fi-rr-file-upload" aria-hidden="true"></i>
                             <span>
                                 <span id="comprobante-nombre">Ningún archivo</span>
-                                <span class="sub">Adjuntar o reemplazar archivo (PDF, JPG o PNG)</span>
+                                <span class="sub">Adjuntar o reemplazar archivo (PDF, JPG o PNG, máx. 5 MB)</span>
                             </span>
                         </label>
                         <input id="comprobante" name="comprobante" type="file" accept=".pdf,.jpg,.jpeg,.png" class="sr-only">
 
                         <div class="form-actions">
                             <button type="reset" class="btn">Cancelar</button>
-                            <button type="submit" class="btn btn-dark"><span class="btn-label">Registrar</span></button>
+                            <button type="submit" class="btn btn-dark"><span class="btn-label">Registrar pago</span></button>
                         </div>
                     </form>
                 </aside>
@@ -185,8 +173,8 @@ $selected = fn(string $a, string $b): string => $a === $b ? 'selected' : '';
     </div>
 
     <dialog id="anular-dialog" class="confirm" aria-labelledby="anular-title">
-        <form method="post">
-            <input type="hidden" name="accion" value="anular">
+        <form method="post" action="/src/controllers/delete/pagos.php">
+            <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
             <input type="hidden" name="id" value="">
             <div class="confirm-head">
                 <span class="confirm-icon" aria-hidden="true">!</span>

@@ -1,7 +1,14 @@
 <?php
-// shortcut: sin autenticación todavía; al conectarla, asignar aquí "Correo o contraseña incorrectos." si falla
-$error = null;
-$email = $_POST['email'] ?? '';
+require_once __DIR__ . '/src/config.php/auth.php';
+
+if (usuario_actual()) {
+    header('Location: /src/pages/overview.php', true, 303);
+    exit;
+}
+
+$flash = flash_leer();
+$error = ($flash && ($flash['tipo'] ?? '') === 'error') ? $flash['msg'] : null;
+$email = is_string($flash['old']['email'] ?? null) ? $flash['old']['email'] : '';
 ?>
 <!doctype html>
 <html lang="es">
@@ -31,7 +38,9 @@ $email = $_POST['email'] ?? '';
                     <span id="form-error-text"><?= htmlspecialchars($error ?? '') ?></span>
                 </p>
 
-                <form method="post" action="" novalidate>
+                <form method="post" action="/src/controllers/AuthController.php" novalidate>
+                    <input type="hidden" name="csrf" value="<?= htmlspecialchars(csrf_token()) ?>">
+                    <input type="hidden" name="accion" value="login">
                     <label for="email">Correo electrónico</label>
                     <div class="field">
                         <i class="fi fi-rr-envelope" aria-hidden="true"></i>

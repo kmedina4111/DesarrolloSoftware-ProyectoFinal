@@ -1,31 +1,14 @@
 <?php
-// shortcut: sin sesión ni base de datos todavía; todos los datos quedan vacíos hasta conectar src/connection/connection.php
-$periodos = ['mes' => 'Este mes', 'hoy' => 'Hoy', 'semana' => 'Semana', 'anio' => 'Año'];
-$periodo = $_GET['periodo'] ?? 'mes';
-if (!is_string($periodo) || !isset($periodos[$periodo])) $periodo = 'mes';
-
-// [etiqueta, icono, valor, nota]: valor y nota en null = sin datos
-$stats = [
-    ['Estudiantes registrados', 'fi-rr-users', null, null],
-    ['Pagos validados', 'fi-rr-credit-card', null, null],
-    ['Cursos activos', 'fi-rr-book-alt', null, null],
-    ['Certificados emitidos', 'fi-rr-diploma', null, null],
-];
-$pagos_pendientes = []; // [['cliente' => '', 'curso' => '', 'monto' => 0.0], ...]
-$actividad = [];        // [['tipo' => 'estudiante|pago|certificado|curso', 'texto' => '', 'hace' => ''], ...]
-$cursos = [];           // [['nombre' => '', 'inscritos' => 0, 'cupo' => 0], ...]
+require_once __DIR__ . '/../config.php/auth.php';
+exigir_login();
+// Datos del dashboard: ver src/controllers/list/overview.php
+require __DIR__ . '/../controllers/list/overview.php';
 ?>
 <!doctype html>
 <html lang="es">
 <?php $title = 'Dashboard'; $styles = ['layout', 'overview']; include __DIR__ . '/../modules/head.php'; ?>
 <body class="dashboard">
-    <div class="aurora" aria-hidden="true">
-        <span class="orb orb-a"></span>
-        <span class="orb orb-b"></span>
-        <span class="orb orb-c"></span>
-        <span class="orb orb-d"></span>
-        <span id="orb-cursor" class="orb orb-cursor"></span>
-    </div>
+    <?php include __DIR__ . '/../modules/aurora.php'; ?>
 
     <div class="shell">
         <?php $active = 'dashboard'; include __DIR__ . '/../modules/sidebar.php'; ?>
@@ -61,7 +44,7 @@ $cursos = [];           // [['nombre' => '', 'inscritos' => 0, 'cupo' => 0], ...
                 <section class="panel">
                     <div class="panel-head">
                         <h2>Pagos por validar</h2>
-                        <a href="/src/pages/pagos.php">Ver todos</a>
+                        <a href="/src/pages/pagos.php?estado=pendiente">Ver todos</a>
                     </div>
                     <?php if ($pagos_pendientes): ?>
                         <table class="table">
@@ -71,7 +54,7 @@ $cursos = [];           // [['nombre' => '', 'inscritos' => 0, 'cupo' => 0], ...
                                     <tr>
                                         <td><?= htmlspecialchars($p['cliente']) ?></td>
                                         <td class="muted"><?= htmlspecialchars($p['curso']) ?></td>
-                                        <td>S/ <?= number_format($p['monto'], 2) ?></td>
+                                        <td>S/ <?= number_format((float) $p['monto'], 2) ?></td>
                                         <td><span class="badge badge-pendiente">Pendiente</span></td>
                                     </tr>
                                 <?php endforeach; ?>
@@ -125,10 +108,10 @@ $cursos = [];           // [['nombre' => '', 'inscritos' => 0, 'cupo' => 0], ...
                         <h2>Accesos rápidos</h2>
                     </div>
                     <nav class="quick" aria-label="Accesos rápidos">
-                        <a href="/src/pages/clientes.php"><i class="fi fi-rr-plus" aria-hidden="true"></i> Nuevo estudiante</a>
-                        <a href="/src/pages/pagos.php">Registrar pago</a>
-                        <a href="/src/pages/cursos.php">Crear curso</a>
-                        <a href="/src/pages/certificados.php">Emitir certificado</a>
+                        <a href="/src/pages/clientes.php"><i class="fi fi-rr-user-add" aria-hidden="true"></i> Nuevo estudiante</a>
+                        <a href="/src/pages/pagos.php"><i class="fi fi-rr-credit-card" aria-hidden="true"></i> Registrar pago</a>
+                        <a href="/src/pages/cursos.php"><i class="fi fi-rr-book-alt" aria-hidden="true"></i> Crear curso</a>
+                        <a href="/src/pages/certificados.php"><i class="fi fi-rr-diploma" aria-hidden="true"></i> Emitir certificado</a>
                     </nav>
                 </section>
             </div>

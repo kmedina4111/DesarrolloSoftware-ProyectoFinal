@@ -1,21 +1,9 @@
 <?php
-// shortcut: sin base de datos todavía; las listas quedan vacías y los POST no se guardan hasta conectar src/connection/connection.php
-$modalidades = ['presencial' => 'Presencial', 'virtual' => 'Virtual', 'hibrido' => 'Híbrido'];
-$duraciones = ['corta' => 'Hasta 6 semanas', 'media' => '7 a 10 semanas', 'larga' => 'Más de 10 semanas'];
-$costos = ['bajo' => 'Hasta S/ 300', 'medio' => 'S/ 300 a 500', 'alto' => 'Más de S/ 500'];
-$estados = ['activo' => 'Activo', 'inactivo' => 'Inactivo'];
-$cursos = []; // [['id' => 0, 'nombre' => '', 'descripcion' => '', 'modalidad' => 'virtual', 'semanas' => 0,
-              //   'costo' => 0.0, 'inscritos' => 0, 'cupo' => 0, 'activo' => true], ...]
-$conteo = ['activos' => null, 'inactivos' => null, 'inscritos' => null];
-$total = 0;
-$por_pagina = 10;
-
-// Filtros de la URL: solo se aceptan textos (un ?estado[]=x no debe romper la página)
-$filtro = fn(string $k): string => is_string($_GET[$k] ?? null) ? trim($_GET[$k]) : '';
-$paginas = max(1, (int) ceil($total / $por_pagina));
-$pagina = min($paginas, max(1, (int) $filtro('pagina')));
-
-$aviso = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' ? 'Todavía no se guardan cursos: falta conectar la base de datos.' : null;
+require_once __DIR__ . '/../config.php/auth.php';
+exigir_login();
+// Datos de la página (lista, filtros, totales, mensaje): ver src/controllers/list/cursos.php
+// Los formularios envían a src/controllers/{add,update,delete}/cursos.php, que vuelven aquí con un mensaje.
+require __DIR__ . '/../controllers/list/cursos.php';
 $opciones = function (array $lista, string $actual): string {
     $html = '';
     foreach ($lista as $k => $v) $html .= '<option value="' . $k . '"' . ($k === $actual ? ' selected' : '') . '>' . $v . '</option>';
@@ -44,13 +32,15 @@ $opciones = function (array $lista, string $actual): string {
                     </ul>
                 </div>
                 <div class="page-actions">
-                    <button type="button" class="btn"><i class="fi fi-rr-download" aria-hidden="true"></i> Exportar reporte (PDF/Excel)</button>
+                    <?php $modulo_export = 'cursos'; include __DIR__ . '/../modules/export-menu.php'; ?>
                     <button id="nuevo-curso" type="button" class="btn btn-dark"><i class="fi fi-rr-plus" aria-hidden="true"></i> Nuevo curso</button>
                 </div>
             </div>
 
-            <?php if ($aviso): ?>
-                <p class="notice" role="status"><i class="fi fi-rr-info" aria-hidden="true"></i> <?= $aviso ?></p>
+            <?php if ($flash): $es_error = $flash['tipo'] === 'error'; ?>
+                <p class="notice <?= $es_error ? 'notice-error' : '' ?>" role="<?= $es_error ? 'alert' : 'status' ?>">
+                    <i class="fi <?= $es_error ? 'fi-rr-exclamation' : 'fi-rr-check-circle' ?>" aria-hidden="true"></i> <?= htmlspecialchars($flash['msg']) ?>
+                </p>
             <?php endif; ?>
 
             <div class="crud">
@@ -77,10 +67,10 @@ $opciones = function (array $lista, string $actual): string {
                                     <tbody id="cursos-tabla">
                                         <?php foreach ($cursos as $c): $estado = $c['activo'] ? 'activo' : 'inactivo'; ?>
                                             <tr data-curso="<?= htmlspecialchars(json_encode($c)) ?>">
-                                                <td><?= htmlspecialchars($c['nombre']) ?><span class="sub"><?= htmlspecialchars($c['descripcion']) ?></span></td>
+                                                <td><?= htmlspecialchars($c['nombre']) ?><span class="sub"><?= htmlspecialchars($c['descripcion'] ?? '') ?></span></td>
                                                 <td class="muted"><?= $modalidades[$c['modalidad']] ?? htmlspecialchars($c['modalidad']) ?></td>
                                                 <td class="muted"><?= (int) $c['semanas'] ?> semanas</td>
-                                                <td>S/ <?= number_format($c['costo'], 2) ?></td>
+                                                <td>S/ <?= number_format((float) $c['costo'], 2) ?></td>
                                                 <td>
                                                     <?= (int) $c['inscritos'] ?> / <?= (int) $c['cupo'] ?>
                                                     <progress class="cupo" value="<?= (int) $c['inscritos'] ?>" max="<?= max(1, (int) $c['cupo']) ?>" aria-label="Cupo ocupado"></progress>
@@ -110,7 +100,10 @@ $opciones = function (array $lista, string $actual): string {
                     <h2 id="curso-form-title">Nuevo curso</h2>
                     <p class="muted">Formulario de creación / edición</p>
 
-                    <form id="curso-form" class="form" method="post">
+                    <form id="curso-form" class="form" method="post" action="/src/controllers/add/cursos.php"
+                          data-action-editar="/src/controllers/update/cursos.php"
+                          data-old="<?= $old ? htmlspecialchars(json_encode($old)) : '' ?>">
+                        <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
                         <input type="hidden" name="id" value="">
                         <input type="hidden" name="accion" value="registrar">
 
@@ -161,15 +154,16 @@ $opciones = function (array $lista, string $actual): string {
     </div>
 
     <dialog id="quitar-dialog" class="confirm" aria-labelledby="quitar-title">
-        <form method="post">
+        <form method="post" action="/src/controllers/delete/cursos.php">
+            <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
             <input type="hidden" name="id" value="">
             <div class="confirm-head">
                 <span class="confirm-icon" aria-hidden="true">!</span>
-                <h2 id="quitar-title">¿Desactivar curso?</h2>
+                <h2 id="quitar-title">¿Desactivar o eliminar curso?</h2>
             </div>
             <p id="quitar-matriculas" class="badge"></p>
             <p id="quitar-texto" class="muted"></p>
-            <p class="sub">Eliminar lo borra de forma permanente.</p>
+            <p class="sub">Eliminar lo borra de forma permanente si no tiene matrículas, pagos ni certificados.</p>
             <div class="confirm-actions">
                 <button type="submit" formmethod="dialog" formnovalidate class="btn">Cancelar</button>
                 <button type="submit" name="accion" value="desactivar" class="btn">Desactivar</button>

@@ -1,17 +1,9 @@
 <?php
-// shortcut: sin base de datos todavía; las listas quedan vacías y los POST no se guardan hasta conectar src/connection/connection.php
-$estados = ['matriculado' => 'Matriculado', 'pendiente' => 'Pendiente', 'inactivo' => 'Inactivo'];
-$estudiantes = []; // [['id' => 0, 'dni' => '', 'nombre' => '', 'correo' => '', 'celular' => '', 'estado' => 'matriculado', 'registro' => 'AAAA-MM-DD'], ...]
-$conteo = ['registrados' => null, 'matriculado' => null, 'pendiente' => null, 'inactivo' => null];
-$total = 0;
-$por_pagina = 10;
-
-// Filtros de la URL: solo se aceptan textos (un ?estado[]=x no debe romper la página)
-$filtro = fn(string $k): string => is_string($_GET[$k] ?? null) ? trim($_GET[$k]) : '';
-$paginas = max(1, (int) ceil($total / $por_pagina));
-$pagina = min($paginas, max(1, (int) $filtro('pagina')));
-
-$aviso = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' ? 'Todavía no se guardan estudiantes: falta conectar la base de datos.' : null;
+require_once __DIR__ . '/../config.php/auth.php';
+exigir_login();
+// Datos de la página (lista, filtros, totales, mensaje): ver src/controllers/list/estudiantes.php
+// Los formularios envían a src/controllers/{add,update,delete}/estudiantes.php, que vuelven aquí con un mensaje.
+require __DIR__ . '/../controllers/list/estudiantes.php';
 $n = fn(?int $v): string => $v === null ? '—' : number_format($v);
 ?>
 <!doctype html>
@@ -35,13 +27,15 @@ $n = fn(?int $v): string => $v === null ? '—' : number_format($v);
                     </p>
                 </div>
                 <div class="page-actions">
-                    <button type="button" class="btn"><i class="fi fi-rr-download" aria-hidden="true"></i> Exportar reporte (PDF/Excel)</button>
+                    <?php $modulo_export = 'estudiantes'; include __DIR__ . '/../modules/export-menu.php'; ?>
                     <button id="nuevo-estudiante" type="button" class="btn btn-dark"><i class="fi fi-rr-plus" aria-hidden="true"></i> Nuevo estudiante</button>
                 </div>
             </div>
 
-            <?php if ($aviso): ?>
-                <p class="notice" role="status"><i class="fi fi-rr-info" aria-hidden="true"></i> <?= $aviso ?></p>
+            <?php if ($flash): $es_error = $flash['tipo'] === 'error'; ?>
+                <p class="notice <?= $es_error ? 'notice-error' : '' ?>" role="<?= $es_error ? 'alert' : 'status' ?>">
+                    <i class="fi <?= $es_error ? 'fi-rr-exclamation' : 'fi-rr-check-circle' ?>" aria-hidden="true"></i> <?= htmlspecialchars($flash['msg']) ?>
+                </p>
             <?php endif; ?>
 
             <div class="crud">
@@ -102,9 +96,11 @@ $n = fn(?int $v): string => $v === null ? '—' : number_format($v);
                     <h2 id="estudiante-form-title">Nuevo estudiante</h2>
                     <p class="muted">Formulario de registro / edición</p>
 
-                    <form id="estudiante-form" class="form" method="post">
+                    <form id="estudiante-form" class="form" method="post" action="/src/controllers/add/estudiantes.php"
+                          data-action-editar="/src/controllers/update/estudiantes.php"
+                          data-old="<?= $old ? htmlspecialchars(json_encode($old)) : '' ?>">
+                        <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
                         <input type="hidden" name="id" value="">
-                        <input type="hidden" name="accion" value="registrar">
 
                         <label for="nombre">Nombres completos</label>
                         <input id="nombre" name="nombre" type="text" maxlength="120" autocomplete="name" placeholder="Nombres y apellidos" required>
@@ -118,6 +114,11 @@ $n = fn(?int $v): string => $v === null ? '—' : number_format($v);
                         <label for="celular">Teléfono celular</label>
                         <input id="celular" name="celular" type="tel" inputmode="numeric" pattern="9\d{2} ?\d{3} ?\d{3}" maxlength="11" autocomplete="tel-national" placeholder="9XX XXX XXX" title="Celular de 9 dígitos que empieza con 9" required>
 
+                        <label for="estado">Estado de matrícula</label>
+                        <select id="estado" name="estado" required>
+                            <?php foreach ($estados as $k => $v): ?><option value="<?= $k ?>" <?= $k === 'pendiente' ? 'selected' : '' ?>><?= $v ?></option><?php endforeach; ?>
+                        </select>
+
                         <div class="form-actions">
                             <button type="reset" class="btn">Cancelar</button>
                             <button type="submit" class="btn btn-dark"><span class="btn-label">Registrar</span></button>
@@ -129,15 +130,15 @@ $n = fn(?int $v): string => $v === null ? '—' : number_format($v);
     </div>
 
     <dialog id="eliminar-dialog" class="confirm" aria-labelledby="eliminar-title">
-        <form method="post">
-            <input type="hidden" name="accion" value="eliminar">
+        <form method="post" action="/src/controllers/delete/estudiantes.php">
+            <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
             <input type="hidden" name="id" value="">
             <div class="confirm-head">
                 <span class="confirm-icon" aria-hidden="true">!</span>
                 <h2 id="eliminar-title">¿Eliminar estudiante?</h2>
             </div>
             <p id="eliminar-texto" class="muted"></p>
-            <p class="sub">Esta acción no se puede deshacer.</p>
+            <p class="sub">Esta acción no se puede deshacer. Si tiene pagos o matrículas, se le dará de baja (inactivo) para conservar su historial.</p>
             <div class="form-actions">
                 <button type="submit" formmethod="dialog" formnovalidate class="btn">Cancelar</button>
                 <button type="submit" class="btn btn-dark">Eliminar</button>

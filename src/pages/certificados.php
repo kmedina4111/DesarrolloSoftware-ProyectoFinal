@@ -1,30 +1,16 @@
 <?php
-// shortcut: sin base de datos todavía; las listas quedan vacías y los POST no se guardan hasta conectar src/connection/connection.php
-$estados = ['vigente' => 'Vigente', 'regenerado' => 'Regenerado', 'anulado' => 'Anulado'];
-$periodos = ['mes' => 'Este mes', 'trimestre' => 'Últimos 3 meses', 'anio' => 'Este año'];
-$estudiantes = []; // [['id' => 0, 'nombre' => '', 'dni' => ''], ...]
-$cursos = [];      // [['id' => 0, 'nombre' => ''], ...]
-// Requisitos para emitir, por par estudiante-curso: ['3-7' => ['pago' => true, 'aprobado' => false], ...]
-$requisitos = [];
-$certificados = []; // [['id' => 0, 'codigo' => 'SD-2026-0001', 'estudiante_id' => 0, 'estudiante' => '', 'dni' => '',
-                    //   'curso_id' => 0, 'curso' => '', 'fecha' => 'AAAA-MM-DD', 'estado' => 'vigente', 'pdf' => '/ruta.pdf'], ...]
-$conteo = ['emitidos' => null, 'vigente' => null, 'anulado' => null, 'mes' => null];
-$siguiente_codigo = null; // ej. 'SD-2026-0146'
-$total = 0;
-$por_pagina = 10;
-
-// Filtros de la URL: solo se aceptan textos (un ?estado[]=x no debe romper la página)
-$filtro = fn(string $k): string => is_string($_GET[$k] ?? null) ? trim($_GET[$k]) : '';
-$paginas = max(1, (int) ceil($total / $por_pagina));
-$pagina = min($paginas, max(1, (int) $filtro('pagina')));
-
-$aviso = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' ? 'Todavía no se emiten certificados: falta conectar la base de datos.' : null;
+require_once __DIR__ . '/../config.php/auth.php';
+exigir_login();
+// Datos de la página (lista, filtros, totales, opciones, requisitos, flash): ver src/controllers/list/certificados.php
+// Los formularios envían a src/controllers/{add,update,delete}/certificados.php y update/matriculas.php.
+require __DIR__ . '/../controllers/list/certificados.php';
 $opciones = function (array $lista, string $actual): string {
     $html = '';
-    foreach ($lista as $k => $v) $html .= '<option value="' . htmlspecialchars($k) . '"' . ((string) $k === $actual ? ' selected' : '') . '>' . htmlspecialchars($v) . '</option>';
+    foreach ($lista as $k => $v) $html .= '<option value="' . htmlspecialchars((string) $k) . '"' . ((string) $k === $actual ? ' selected' : '') . '>' . htmlspecialchars($v) . '</option>';
     return $html;
 };
 $lista_cursos = array_column($cursos, 'nombre', 'id');
+$hoy = date('Y-m-d');
 ?>
 <!doctype html>
 <html lang="es">
@@ -49,13 +35,15 @@ $lista_cursos = array_column($cursos, 'nombre', 'id');
                     </ul>
                 </div>
                 <div class="page-actions">
-                    <button type="button" class="btn"><i class="fi fi-rr-download" aria-hidden="true"></i> Exportar reporte (PDF/Excel)</button>
+                    <?php $modulo_export = 'certificados'; include __DIR__ . '/../modules/export-menu.php'; ?>
                     <button id="nuevo-certificado" type="button" class="btn btn-dark"><i class="fi fi-rr-plus" aria-hidden="true"></i> Emitir certificado</button>
                 </div>
             </div>
 
-            <?php if ($aviso): ?>
-                <p class="notice" role="status"><i class="fi fi-rr-info" aria-hidden="true"></i> <?= $aviso ?></p>
+            <?php if ($flash): $es_error = $flash['tipo'] === 'error'; ?>
+                <p class="notice <?= $es_error ? 'notice-error' : '' ?>" role="<?= $es_error ? 'alert' : 'status' ?>">
+                    <i class="fi <?= $es_error ? 'fi-rr-exclamation' : 'fi-rr-check-circle' ?>" aria-hidden="true"></i> <?= htmlspecialchars($flash['msg']) ?>
+                </p>
             <?php endif; ?>
 
             <div class="crud">
@@ -88,8 +76,8 @@ $lista_cursos = array_column($cursos, 'nombre', 'id');
                                                 <td><span class="badge badge-<?= htmlspecialchars($c['estado']) ?>"><?= $estados[$c['estado']] ?? htmlspecialchars($c['estado']) ?></span></td>
                                                 <td>
                                                     <div class="row-actions">
-                                                        <?php if ($c['pdf'] && $c['estado'] !== 'anulado'): ?>
-                                                            <a class="icon-btn" href="<?= htmlspecialchars($c['pdf']) ?>" download aria-label="Descargar certificado <?= htmlspecialchars($c['codigo']) ?>"><i class="fi fi-rr-download" aria-hidden="true"></i></a>
+                                                        <?php if ($c['estado'] !== 'anulado'): ?>
+                                                            <a class="icon-btn" href="/src/pages/certificado.php?id=<?= (int) $c['id'] ?>" target="_blank" rel="noopener" aria-label="Ver o imprimir certificado <?= htmlspecialchars($c['codigo']) ?>"><i class="fi fi-rr-download" aria-hidden="true"></i></a>
                                                         <?php else: ?>
                                                             <button type="button" class="icon-btn" disabled aria-label="Descarga no disponible"><i class="fi fi-rr-download" aria-hidden="true"></i></button>
                                                         <?php endif; ?>
@@ -111,10 +99,14 @@ $lista_cursos = array_column($cursos, 'nombre', 'id');
                 </div>
 
                 <aside class="card side-form" aria-labelledby="certificado-form-title">
-                    <h2 id="certificado-form-title">Emitir / editar certificado</h2>
+                    <h2 id="certificado-form-title">Emitir certificado</h2>
                     <p id="certificado-form-sub" class="muted">Requiere pago validado y curso aprobado</p>
 
-                    <form id="certificado-form" class="form" method="post" data-requisitos="<?= htmlspecialchars(json_encode((object) $requisitos)) ?>">
+                    <form id="certificado-form" class="form" method="post" action="/src/controllers/add/certificados.php"
+                          data-action-editar="/src/controllers/update/certificados.php"
+                          data-old="<?= $old ? htmlspecialchars(json_encode($old)) : '' ?>"
+                          data-requisitos="<?= htmlspecialchars(json_encode((object) $requisitos)) ?>">
+                        <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
                         <input type="hidden" name="id" value="">
                         <input type="hidden" name="accion" value="emitir">
 
@@ -136,12 +128,12 @@ $lista_cursos = array_column($cursos, 'nombre', 'id');
                         </select>
 
                         <label for="fecha">Fecha de emisión</label>
-                        <input id="fecha" name="fecha" type="date" value="<?= date('Y-m-d') ?>" required>
+                        <input id="fecha" name="fecha" type="date" value="<?= $hoy ?>" max="<?= $hoy ?>" required>
 
-                        <p class="form-label">Código de validación (vista previa)</p>
+                        <p class="form-label">Código de validación (vista previa aproximada)</p>
                         <div class="code-preview">
                             <strong id="codigo-preview"><?= htmlspecialchars($siguiente_codigo ?? 'SD-AAAA-NNNN') ?></strong>
-                            <span class="sub">Se genera al emitir el certificado</span>
+                            <span class="sub">Aproximado; el código definitivo se asigna al emitir</span>
                         </div>
 
                         <div class="form-actions">
@@ -149,13 +141,23 @@ $lista_cursos = array_column($cursos, 'nombre', 'id');
                             <button type="submit" class="btn btn-dark" disabled><span class="btn-label">Emitir certificado</span></button>
                         </div>
                     </form>
+
+                    <form id="aprobar-form" class="aprobar-form" method="post" action="/src/controllers/update/matriculas.php" hidden>
+                        <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
+                        <input type="hidden" name="estudiante_id" value="">
+                        <input type="hidden" name="curso_id" value="">
+                        <button type="submit" class="btn aprobar-btn">
+                            <i class="fi fi-rr-check-circle" aria-hidden="true"></i> Marcar curso como aprobado
+                        </button>
+                    </form>
                 </aside>
             </div>
         </main>
     </div>
 
     <dialog id="anular-dialog" class="confirm" aria-labelledby="anular-title">
-        <form method="post">
+        <form method="post" action="/src/controllers/delete/certificados.php">
+            <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
             <input type="hidden" name="accion" value="anular">
             <input type="hidden" name="id" value="">
             <div class="confirm-head">

@@ -5,6 +5,7 @@
     const sidebar = document.getElementById('sidebar');
     const openBtn = document.getElementById('sidebar-open');
     const toggleBtn = document.getElementById('sidebar-toggle');
+    const expandBtn = document.getElementById('sidebar-expand');
     if (!sidebar || !openBtn || !toggleBtn) return;
 
     const root = document.documentElement;
@@ -22,9 +23,22 @@
         toggleBtn.setAttribute('aria-expanded', String(desktop.matches ? !collapsed : sidebar.classList.contains('is-open')));
         toggleBtn.setAttribute('aria-label', text);
         toggleBtn.title = text;
+        if (expandBtn) {
+            const canExpand = desktop.matches && collapsed;
+            expandBtn.disabled = !canExpand;
+            expandBtn.title = canExpand ? 'Expandir menú' : 'Sendero Digital';
+        }
     };
 
     openBtn.addEventListener('click', () => { setOpen(true); syncToggle(); });
+
+    expandBtn?.addEventListener('click', () => {
+        if (!desktop.matches || !root.classList.contains('sidebar-collapsed')) return;
+        root.classList.remove('sidebar-collapsed');
+        try { localStorage.setItem('sidebar', 'expanded'); } catch (e) { /* sin persistencia */ }
+        syncToggle();
+        toggleBtn.focus();
+    });
 
     toggleBtn.addEventListener('click', () => {
         if (!desktop.matches) {
@@ -37,7 +51,16 @@
     });
 
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && sidebar.classList.contains('is-open')) setOpen(false);
+        if (e.key === 'Escape') {
+            if (sidebar.classList.contains('is-open')) setOpen(false);
+            document.querySelectorAll('details.user-menu[open], details.export-menu[open]').forEach((d) => { d.open = false; });
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        document.querySelectorAll('details.user-menu[open], details.export-menu[open]').forEach((d) => {
+            if (!d.contains(e.target)) d.open = false;
+        });
     });
 
     desktop.addEventListener('change', syncToggle);

@@ -6,22 +6,52 @@
         el.addEventListener('change', () => filtros.requestSubmit());
     });
 
-    // 2. Formulario lateral
+    // 2. Formulario lateral: "registrar" envía al controlador add; "editar" y "validar" al controlador update
     const form = document.getElementById('pago-form');
+    const title = document.getElementById('pago-form-title');
     const sub = document.getElementById('pago-form-sub');
     const label = form.querySelector('.btn-label');
     const fileInput = document.getElementById('comprobante');
     const fileName = document.getElementById('comprobante-nombre');
+    const actionNuevo = form.getAttribute('action');
+    const actionEditar = form.dataset.actionEditar;
+    const modos = {
+        validar: { title: 'Validar pago', label: 'Validar pago' },
+        editar: { title: 'Editar pago', label: 'Guardar cambios' },
+    };
 
     const selectRow = (tr) => {
         document.querySelectorAll('tr.is-selected').forEach((r) => r.classList.remove('is-selected'));
         tr?.classList.add('is-selected');
     };
 
-    // Después de un reset el formulario vuelve a "nuevo pago" (los hidden recuperan su value="" original)
+    // Llena el formulario con un pago. accion = 'validar' | 'editar' (con id) o vacío para un pago nuevo.
+    const llenar = (pago, accion, tr = null) => {
+        form.reset();
+        ['id', 'estudiante_id', 'curso_id', 'monto', 'fecha', 'metodo'].forEach((k) => {
+            if (pago[k] != null) form.elements[k].value = pago[k];
+        });
+        if (pago.id && modos[accion]) {
+            form.action = actionEditar;
+            form.elements.accion.value = accion;
+            title.textContent = modos[accion].title;
+            label.textContent = modos[accion].label;
+            sub.textContent = `Pago seleccionado: ${pago.ref}`;
+            if (pago.comprobante) fileName.textContent = 'Comprobante actual (se conserva si no adjuntas otro)';
+        }
+        selectRow(tr);
+        form.elements.estudiante_id.focus();
+    };
+
+    // Después de un reset el formulario vuelve a "nuevo pago". reset() no restaura los input hidden
+    // (asignarles .value cambia también su valor por defecto), así que se limpian a mano.
     form.addEventListener('reset', () => {
+        form.elements.id.value = '';
+        form.elements.accion.value = 'registrar';
+        form.action = actionNuevo;
+        title.textContent = 'Registrar pago';
         sub.textContent = 'Nuevo pago';
-        label.textContent = 'Registrar';
+        label.textContent = 'Registrar pago';
         fileName.textContent = 'Ningún archivo';
         selectRow(null);
     });
@@ -30,10 +60,22 @@
         fileName.textContent = fileInput.files[0]?.name ?? 'Ningún archivo';
     });
 
+    // Al elegir un curso en un pago nuevo, el monto se propone con su costo (si aún no se escribió uno)
+    form.elements.curso_id.addEventListener('change', () => {
+        const costo = form.elements.curso_id.selectedOptions[0]?.dataset.costo;
+        if (costo && !form.elements.id.value && !form.elements.monto.value) form.elements.monto.value = costo;
+    });
+
     document.getElementById('nuevo-pago').addEventListener('click', () => {
         form.reset();
-        form.elements.cliente_id.focus();
+        form.elements.estudiante_id.focus();
     });
+
+    // Si el último envío falló, el servidor devuelve lo escrito en data-old para no perderlo
+    if (form.dataset.old) {
+        const old = JSON.parse(form.dataset.old);
+        llenar(old, old.accion);
+    }
 
     // 3. Acciones de cada fila (los datos del pago vienen en data-pago)
     const dialog = document.getElementById('anular-dialog');
@@ -48,19 +90,11 @@
 
         if (btn.dataset.accion === 'anular') {
             dialog.querySelector('input[name="id"]').value = pago.id;
-            dialogText.textContent = `Se anulará el pago ${pago.ref} de ${pago.cliente} por ${soles(pago.monto)}.`;
+            dialogText.textContent = `Se anulará el pago ${pago.ref} de ${pago.estudiante} por ${soles(pago.monto)}.`;
             dialog.showModal();
             return;
         }
 
-        form.reset();
-        ['id', 'cliente_id', 'curso_id', 'monto', 'fecha', 'metodo'].forEach((k) => {
-            form.elements[k].value = pago[k] ?? '';
-        });
-        form.elements.accion.value = btn.dataset.accion;
-        sub.textContent = `Pago seleccionado: ${pago.ref}`;
-        label.textContent = btn.dataset.accion === 'validar' ? 'Validar pago' : 'Guardar cambios';
-        selectRow(tr);
-        form.elements.cliente_id.focus();
+        llenar(pago, btn.dataset.accion, tr);
     });
 })();
