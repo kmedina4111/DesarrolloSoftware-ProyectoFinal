@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
-         xmlns:java="http://www.yworks.com/xml/yfiles-common/1.0/java"
-         xmlns:sys="http://www.yworks.com/xml/yfiles-common/markup/primitives/2.0"
-         xmlns:x="http://www.yworks.com/xml/yfiles-common/markup/2.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xmlns:y="http://www.yworks.com/xml/graphml"
-         xmlns:yed="http://www.yworks.com/xml/yed/3"
-         xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://www.yworks.com/xml/schema/graphml/1.1/ygraphml.xsd">
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:java="http://www.yworks.com/xml/yfiles-common/1.0/java" xmlns:sys="http://www.yworks.com/xml/yfiles-common/markup/primitives/2.0" xmlns:x="http://www.yworks.com/xml/yfiles-common/markup/2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:y="http://www.yworks.com/xml/graphml" xmlns:yed="http://www.yworks.com/xml/yed/3" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://www.yworks.com/xml/schema/graphml/1.1/ygraphml.xsd">
+  <!--Created by yEd 3.25.1-->
   <key for="port" id="d0" yfiles.type="portgraphics"/>
   <key for="port" id="d1" yfiles.type="portgeometry"/>
   <key for="port" id="d2" yfiles.type="portuserdata"/>
@@ -17,446 +11,452 @@
   <key attr.name="url" attr.type="string" for="edge" id="d7"/>
   <key attr.name="description" attr.type="string" for="edge" id="d8"/>
   <key for="edge" id="d9" yfiles.type="edgegraphics"/>
-
   <graph edgedefault="directed" id="G">
-
-    <!-- ==================== CAPA DE PRESENTACION (ARQUITECTURA) ==================== -->
-
-    <node id="n_entry">
-      <data key="d4"><![CDATA[Punto de entrada y autenticacion]]></data>
+    <node id="n0">
+      <data key="d4" xml:space="preserve"><![CDATA[Punto de entrada y autenticacion]]></data>
       <data key="d5">
         <y:ShapeNode>
           <y:Geometry height="64.0" width="210.0" x="40.0" y="40.0"/>
           <y:Fill color="#DBEAFE" transparent="false"/>
-          <y:BorderStyle color="#1D4ED8" type="line" width="1.5"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#1E3A8A" visible="true">Entrada / Login&#10;index.php | recuperar.php<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:BorderStyle color="#1D4ED8" type="line" width="1.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="33.40234375" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#1E3A8A" verticalTextPosition="bottom" visible="true" width="151.380859375" x="29.3095703125" xml:space="preserve" y="15.298828125">Entrada / Login
+index.php | recuperar.php<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
           <y:Shape type="roundrectangle"/>
         </y:ShapeNode>
       </data>
     </node>
-
-    <node id="n_pages">
-      <data key="d4"><![CDATA[Paginas PHP del panel administrativo]]></data>
+    <node id="n1">
+      <data key="d4" xml:space="preserve"><![CDATA[Paginas PHP del panel administrativo]]></data>
       <data key="d5">
         <y:ShapeNode>
           <y:Geometry height="92.0" width="270.0" x="310.0" y="26.0"/>
           <y:Fill color="#DBEAFE" transparent="false"/>
-          <y:BorderStyle color="#1D4ED8" type="line" width="1.5"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#1E3A8A" visible="true">Vistas / Paginas (src/pages/)&#10;overview | clientes | cursos | pagos&#10;certificados | certificado | analiticas | reporte<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:BorderStyle color="#1D4ED8" type="line" width="1.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="48.103515625" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#1E3A8A" verticalTextPosition="bottom" visible="true" width="258.162109375" x="5.9189453125" xml:space="preserve" y="21.9482421875">Vistas / Paginas (src/pages/)
+overview | clientes | cursos | pagos
+certificados | certificado | analiticas | reporte<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
           <y:Shape type="roundrectangle"/>
         </y:ShapeNode>
       </data>
     </node>
-
-    <node id="n_modules">
-      <data key="d4"><![CDATA[Componentes PHP reutilizables de interfaz]]></data>
+    <node id="n2">
+      <data key="d4" xml:space="preserve"><![CDATA[Componentes PHP reutilizables de interfaz]]></data>
       <data key="d5">
         <y:ShapeNode>
           <y:Geometry height="72.0" width="230.0" x="640.0" y="20.0"/>
           <y:Fill color="#E0E7FF" transparent="false"/>
-          <y:BorderStyle color="#4338CA" type="line" width="1.5"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#312E81" visible="true">Modulos UI (src/modules/)&#10;head | sidebar | topbar | aurora&#10;brand-panel | export-menu | pagination<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:BorderStyle color="#4338CA" type="line" width="1.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="44.42822265625" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#312E81" verticalTextPosition="bottom" visible="true" width="207.5537109375" x="11.22314453125" xml:space="preserve" y="13.785888671875">Modulos UI (src/modules/)
+head | sidebar | topbar | aurora
+brand-panel | export-menu | pagination<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
           <y:Shape type="roundrectangle"/>
         </y:ShapeNode>
       </data>
     </node>
-
-    <node id="n_assets">
-      <data key="d4"><![CDATA[Hojas de estilo y scripts del cliente]]></data>
+    <node id="n3">
+      <data key="d4" xml:space="preserve"><![CDATA[Hojas de estilo y scripts del cliente]]></data>
       <data key="d5">
         <y:ShapeNode>
           <y:Geometry height="64.0" width="230.0" x="640.0" y="106.0"/>
           <y:Fill color="#E0E7FF" transparent="false"/>
-          <y:BorderStyle color="#4338CA" type="line" width="1.5"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#312E81" visible="true">Assets Estaticos&#10;assets/css/* | assets/js/*<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:BorderStyle color="#4338CA" type="line" width="1.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="30.9521484375" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#312E81" verticalTextPosition="bottom" visible="true" width="130.005859375" x="49.9970703125" xml:space="preserve" y="16.52392578125">Assets Estaticos
+assets/css/* | assets/js/*<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
           <y:Shape type="roundrectangle"/>
         </y:ShapeNode>
       </data>
     </node>
-
-    <!-- ==================== CAPA DE CONTROLADORES ==================== -->
-
-    <node id="n_auth_ctrl">
-      <data key="d4"><![CDATA[Controlador de sesiones y recuperacion de contrasena]]></data>
+    <node id="n4">
+      <data key="d4" xml:space="preserve"><![CDATA[Controlador de sesiones y recuperacion de contrasena]]></data>
       <data key="d5">
         <y:ShapeNode>
           <y:Geometry height="64.0" width="210.0" x="40.0" y="170.0"/>
           <y:Fill color="#FEF3C7" transparent="false"/>
-          <y:BorderStyle color="#D97706" type="line" width="1.5"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#92400E" visible="true">AuthController.php&#10;src/config.php/auth.php<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:BorderStyle color="#D97706" type="line" width="1.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="33.40234375" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#92400E" verticalTextPosition="bottom" visible="true" width="140.658203125" x="34.6708984375" xml:space="preserve" y="15.298828125">AuthController.php
+src/config.php/auth.php<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
           <y:Shape type="roundrectangle"/>
         </y:ShapeNode>
       </data>
     </node>
-
-    <node id="n_controllers">
-      <data key="d4"><![CDATA[Controladores CRUD, validacion y reportes]]></data>
+    <node id="n5">
+      <data key="d4" xml:space="preserve"><![CDATA[Controladores CRUD, validacion y reportes]]></data>
       <data key="d5">
         <y:ShapeNode>
           <y:Geometry height="84.0" width="270.0" x="310.0" y="160.0"/>
           <y:Fill color="#FEF3C7" transparent="false"/>
-          <y:BorderStyle color="#D97706" type="line" width="1.5"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#92400E" visible="true">Controladores (src/controllers/)&#10;list/ | add/ | update/ | delete/ | validate/&#10;exportar | reporte_datos | comprobante<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:BorderStyle color="#D97706" type="line" width="1.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="48.103515625" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#92400E" verticalTextPosition="bottom" visible="true" width="228.09765625" x="20.951171875" xml:space="preserve" y="17.9482421875">Controladores (src/controllers/)
+list/ | add/ | update/ | delete/ | validate/
+exportar | reporte_datos | comprobante<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
           <y:Shape type="roundrectangle"/>
         </y:ShapeNode>
       </data>
     </node>
-
-    <!-- ==================== CAPA DE MODELOS E INFRAESTRUCTURA ==================== -->
-
-    <node id="n_models">
-      <data key="d4"><![CDATA[Capa de acceso a datos SQL]]></data>
+    <node id="n6">
+      <data key="d4" xml:space="preserve"><![CDATA[Capa de acceso a datos SQL]]></data>
       <data key="d5">
         <y:ShapeNode>
           <y:Geometry height="76.0" width="270.0" x="310.0" y="290.0"/>
           <y:Fill color="#DCFCE7" transparent="false"/>
-          <y:BorderStyle color="#15803D" type="line" width="1.5"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#14532D" visible="true">Modelos (src/models/)&#10;list/ | add/ | update/ | delete/&#10;usuarios | estudiantes | cursos | matriculas | pagos | certificados<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:BorderStyle color="#15803D" type="line" width="1.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="48.103515625" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#14532D" verticalTextPosition="bottom" visible="true" width="372.90625" x="-51.453125" xml:space="preserve" y="13.9482421875">Modelos (src/models/)
+list/ | add/ | update/ | delete/
+usuarios | estudiantes | cursos | matriculas | pagos | certificados<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
           <y:Shape type="roundrectangle"/>
         </y:ShapeNode>
       </data>
     </node>
-
-    <node id="n_connection">
-      <data key="d4"><![CDATA[Conexion PDO/MySQL y configuracion]]></data>
+    <node id="n7">
+      <data key="d4" xml:space="preserve"><![CDATA[Conexion PDO/MySQL y configuracion]]></data>
       <data key="d5">
         <y:ShapeNode>
           <y:Geometry height="64.0" width="210.0" x="40.0" y="296.0"/>
           <y:Fill color="#F3E8FF" transparent="false"/>
-          <y:BorderStyle color="#7E22CE" type="line" width="1.5"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#581C87" visible="true">Conexion y Config&#10;src/connection/connection.php&#10;src/config.php/app.php<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:BorderStyle color="#7E22CE" type="line" width="1.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="44.42822265625" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#581C87" verticalTextPosition="bottom" visible="true" width="167.17919921875" x="21.410400390625" xml:space="preserve" y="9.785888671875">Conexion y Config
+src/connection/connection.php
+src/config.php/app.php<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
           <y:Shape type="roundrectangle"/>
         </y:ShapeNode>
       </data>
     </node>
-
-    <node id="n_storage">
-      <data key="d4"><![CDATA[Almacenamiento de comprobantes de pago]]></data>
+    <node id="n8">
+      <data key="d4" xml:space="preserve"><![CDATA[Almacenamiento de comprobantes de pago]]></data>
       <data key="d5">
         <y:ShapeNode>
           <y:Geometry height="64.0" width="230.0" x="640.0" y="296.0"/>
           <y:Fill color="#F3E8FF" transparent="false"/>
-          <y:BorderStyle color="#7E22CE" type="line" width="1.5"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#581C87" visible="true">Almacenamiento Local&#10;storage/comprobantes/<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
+          <y:BorderStyle color="#7E22CE" type="line" width="1.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="11" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="30.9521484375" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#581C87" verticalTextPosition="bottom" visible="true" width="125.63916015625" x="52.180419921875" xml:space="preserve" y="16.52392578125">Almacenamiento Local
+storage/comprobantes/<y:LabelModel><y:SmartNodeLabelModel distance="4.0"/></y:LabelModel><y:ModelParameter><y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.0" nodeRatioX="0.0" nodeRatioY="0.0" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/></y:ModelParameter></y:NodeLabel>
           <y:Shape type="roundrectangle"/>
         </y:ShapeNode>
       </data>
     </node>
-
-    <!-- ==================== MODELO ENTIDAD-RELACION (MYSQL: sendero_digital) ==================== -->
-
-    <node id="db_usuarios">
-      <data key="d4"><![CDATA[Tabla usuarios - Cuentas del panel administrativo]]></data>
+    <node id="n9">
+      <data key="d4" xml:space="preserve"><![CDATA[Tabla usuarios - Cuentas del panel administrativo]]></data>
       <data key="d5">
         <y:GenericNode configuration="com.yworks.entityRelationship.big_entity">
           <y:Geometry height="190.0" width="230.0" x="40.0" y="450.0"/>
           <y:Fill color="#E8EEF7" color2="#B7C9E3" transparent="false"/>
-          <y:BorderStyle color="#1E3A5F" type="line" width="1.5"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" backgroundColor="#1E3A5F" configuration="com.yworks.entityRelationship.label.name" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#FFFFFF" visible="true">usuarios</y:NodeLabel>
-          <y:NodeLabel alignment="left" autoSizePolicy="content" configuration="com.yworks.entityRelationship.label.attributes" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#000000" visible="true">PK id : INT UNSIGNED&#10;   nombre : VARCHAR(120)&#10;UK correo : VARCHAR(120)&#10;   password_hash : VARCHAR(255)&#10;   rol : ENUM('administrador')&#10;   activo : BOOLEAN&#10;UK reset_token_hash : CHAR(64)&#10;   reset_expira : DATETIME&#10;   creado : DATETIME<y:LabelModel><y:ErdAttributesNodeLabelModel/></y:LabelModel><y:ModelParameter><y:ErdAttributesNodeLabelModelParameter/></y:ModelParameter></y:NodeLabel>
+          <y:BorderStyle color="#1E3A5F" type="line" width="1.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" backgroundColor="#1E3A5F" configuration="com.yworks.entityRelationship.label.name" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasLineColor="false" height="19.92626953125" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="t" textColor="#FFFFFF" verticalTextPosition="bottom" visible="true" width="58.18359375" x="85.908203125" xml:space="preserve" y="4.0">usuarios</y:NodeLabel>
+          <y:NodeLabel alignment="left" autoSizePolicy="content" configuration="com.yworks.entityRelationship.label.attributes" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="125.28466796875" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="91.4521484375" x="2.0" xml:space="preserve" y="31.92626953125">PK id
+nombre
+correo
+password_hash
+rol
+activo
+reset_token_hash
+reset_expira
+creado<y:LabelModel><y:ErdAttributesNodeLabelModel/></y:LabelModel><y:ModelParameter><y:ErdAttributesNodeLabelModelParameter/></y:ModelParameter></y:NodeLabel>
           <y:StyleProperties>
             <y:Property class="java.lang.Boolean" name="y.view.ShadowNodePainter.SHADOW_PAINTING" value="true"/>
           </y:StyleProperties>
         </y:GenericNode>
       </data>
     </node>
-
-    <node id="db_estudiantes">
-      <data key="d4"><![CDATA[Tabla estudiantes]]></data>
+    <node id="n10">
+      <data key="d4" xml:space="preserve"><![CDATA[Tabla estudiantes]]></data>
       <data key="d5">
         <y:GenericNode configuration="com.yworks.entityRelationship.big_entity">
-          <y:Geometry height="165.0" width="230.0" x="330.0" y="450.0"/>
+          <y:Geometry height="165.0" width="85.0" x="402.5" y="450.0"/>
           <y:Fill color="#E8EEF7" color2="#B7C9E3" transparent="false"/>
-          <y:BorderStyle color="#1E3A5F" type="line" width="1.5"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" backgroundColor="#1E3A5F" configuration="com.yworks.entityRelationship.label.name" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#FFFFFF" visible="true">estudiantes</y:NodeLabel>
-          <y:NodeLabel alignment="left" autoSizePolicy="content" configuration="com.yworks.entityRelationship.label.attributes" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#000000" visible="true">PK id : INT UNSIGNED&#10;UK dni : CHAR(8)&#10;   nombre : VARCHAR(120)&#10;UK correo : VARCHAR(120)&#10;   celular : CHAR(9)&#10;   estado : ENUM(matriculado|pendiente|inactivo)&#10;   registro : DATE<y:LabelModel><y:ErdAttributesNodeLabelModel/></y:LabelModel><y:ModelParameter><y:ErdAttributesNodeLabelModelParameter/></y:ModelParameter></y:NodeLabel>
+          <y:BorderStyle color="#1E3A5F" type="line" width="1.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" backgroundColor="#1E3A5F" configuration="com.yworks.entityRelationship.label.name" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasLineColor="false" height="19.92626953125" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="t" textColor="#FFFFFF" verticalTextPosition="bottom" visible="true" width="76.24267578125" x="4.378662109375" xml:space="preserve" y="4.0">estudiantes</y:NodeLabel>
+          <y:NodeLabel alignment="left" autoSizePolicy="content" configuration="com.yworks.entityRelationship.label.attributes" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="98.33251953125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="41.296875" x="2.0" xml:space="preserve" y="31.92626953125">PK id
+dni
+nombre
+correo
+celular
+estado
+registro<y:LabelModel><y:ErdAttributesNodeLabelModel/></y:LabelModel><y:ModelParameter><y:ErdAttributesNodeLabelModelParameter/></y:ModelParameter></y:NodeLabel>
           <y:StyleProperties>
             <y:Property class="java.lang.Boolean" name="y.view.ShadowNodePainter.SHADOW_PAINTING" value="true"/>
           </y:StyleProperties>
         </y:GenericNode>
       </data>
     </node>
-
-    <node id="db_cursos">
-      <data key="d4"><![CDATA[Tabla cursos]]></data>
+    <node id="n11">
+      <data key="d4" xml:space="preserve"><![CDATA[Tabla cursos]]></data>
       <data key="d5">
         <y:GenericNode configuration="com.yworks.entityRelationship.big_entity">
           <y:Geometry height="175.0" width="230.0" x="640.0" y="450.0"/>
           <y:Fill color="#E8EEF7" color2="#B7C9E3" transparent="false"/>
-          <y:BorderStyle color="#1E3A5F" type="line" width="1.5"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" backgroundColor="#1E3A5F" configuration="com.yworks.entityRelationship.label.name" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#FFFFFF" visible="true">cursos</y:NodeLabel>
-          <y:NodeLabel alignment="left" autoSizePolicy="content" configuration="com.yworks.entityRelationship.label.attributes" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#000000" visible="true">PK id : INT UNSIGNED&#10;UK nombre : VARCHAR(120)&#10;   descripcion : VARCHAR(255)&#10;   modalidad : ENUM(presencial|virtual|hibrido)&#10;   semanas : TINYINT UNSIGNED&#10;   costo : DECIMAL(10,2)&#10;   cupo : SMALLINT UNSIGNED&#10;   activo : BOOLEAN<y:LabelModel><y:ErdAttributesNodeLabelModel/></y:LabelModel><y:ModelParameter><y:ErdAttributesNodeLabelModelParameter/></y:ModelParameter></y:NodeLabel>
+          <y:BorderStyle color="#1E3A5F" type="line" width="1.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" backgroundColor="#1E3A5F" configuration="com.yworks.entityRelationship.label.name" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasLineColor="false" height="19.92626953125" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="t" textColor="#FFFFFF" verticalTextPosition="bottom" visible="true" width="46.630859375" x="91.6845703125" xml:space="preserve" y="4.0">cursos</y:NodeLabel>
+          <y:NodeLabel alignment="left" autoSizePolicy="content" configuration="com.yworks.entityRelationship.label.attributes" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="111.80859375" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="59.63916015625" x="2.0" xml:space="preserve" y="31.92626953125">PK id
+nombre
+descripcion
+modalidad
+semanas
+costo
+cupo
+activo<y:LabelModel><y:ErdAttributesNodeLabelModel/></y:LabelModel><y:ModelParameter><y:ErdAttributesNodeLabelModelParameter/></y:ModelParameter></y:NodeLabel>
           <y:StyleProperties>
             <y:Property class="java.lang.Boolean" name="y.view.ShadowNodePainter.SHADOW_PAINTING" value="true"/>
           </y:StyleProperties>
         </y:GenericNode>
       </data>
     </node>
-
-    <node id="db_matriculas">
-      <data key="d4"><![CDATA[Tabla matriculas - Relacion estudiante y curso]]></data>
+    <node id="n12">
+      <data key="d4" xml:space="preserve"><![CDATA[Tabla matriculas - Relacion estudiante y curso]]></data>
       <data key="d5">
         <y:GenericNode configuration="com.yworks.entityRelationship.big_entity">
           <y:Geometry height="135.0" width="230.0" x="180.0" y="700.0"/>
           <y:Fill color="#E8EEF7" color2="#B7C9E3" transparent="false"/>
-          <y:BorderStyle color="#1E3A5F" type="line" width="1.5"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" backgroundColor="#1E3A5F" configuration="com.yworks.entityRelationship.label.name" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#FFFFFF" visible="true">matriculas</y:NodeLabel>
-          <y:NodeLabel alignment="left" autoSizePolicy="content" configuration="com.yworks.entityRelationship.label.attributes" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#000000" visible="true">PK id : INT UNSIGNED&#10;FK,UK estudiante_id : INT UNSIGNED&#10;FK,UK curso_id : INT UNSIGNED&#10;   fecha : DATE&#10;   aprobado : BOOLEAN<y:LabelModel><y:ErdAttributesNodeLabelModel/></y:LabelModel><y:ModelParameter><y:ErdAttributesNodeLabelModelParameter/></y:ModelParameter></y:NodeLabel>
+          <y:BorderStyle color="#1E3A5F" type="line" width="1.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" backgroundColor="#1E3A5F" configuration="com.yworks.entityRelationship.label.name" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasLineColor="false" height="19.92626953125" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="t" textColor="#FFFFFF" verticalTextPosition="bottom" visible="true" width="69.03173828125" x="80.484130859375" xml:space="preserve" y="4.0">matriculas</y:NodeLabel>
+          <y:NodeLabel alignment="left" autoSizePolicy="content" configuration="com.yworks.entityRelationship.label.attributes" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="71.38037109375" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="86.5537109375" x="2.0" xml:space="preserve" y="31.92626953125">PK id
+FK estudiante_id
+FK curso_id
+fecha
+aprobado<y:LabelModel><y:ErdAttributesNodeLabelModel/></y:LabelModel><y:ModelParameter><y:ErdAttributesNodeLabelModelParameter/></y:ModelParameter></y:NodeLabel>
           <y:StyleProperties>
             <y:Property class="java.lang.Boolean" name="y.view.ShadowNodePainter.SHADOW_PAINTING" value="true"/>
           </y:StyleProperties>
         </y:GenericNode>
       </data>
     </node>
-
-    <node id="db_pagos">
-      <data key="d4"><![CDATA[Tabla pagos]]></data>
+    <node id="n13">
+      <data key="d4" xml:space="preserve"><![CDATA[Tabla pagos]]></data>
       <data key="d5">
         <y:GenericNode configuration="com.yworks.entityRelationship.big_entity">
           <y:Geometry height="190.0" width="245.0" x="460.0" y="700.0"/>
           <y:Fill color="#E8EEF7" color2="#B7C9E3" transparent="false"/>
-          <y:BorderStyle color="#1E3A5F" type="line" width="1.5"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" backgroundColor="#1E3A5F" configuration="com.yworks.entityRelationship.label.name" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#FFFFFF" visible="true">pagos</y:NodeLabel>
-          <y:NodeLabel alignment="left" autoSizePolicy="content" configuration="com.yworks.entityRelationship.label.attributes" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#000000" visible="true">PK id : INT UNSIGNED&#10;UK ref : VARCHAR(20)&#10;FK estudiante_id : INT UNSIGNED&#10;FK curso_id : INT UNSIGNED&#10;   monto : DECIMAL(10,2)&#10;   metodo : ENUM(transferencia|yape|plin|...)&#10;   fecha : DATE&#10;   comprobante : VARCHAR(255)&#10;   estado : ENUM(pendiente|validado|anulado)<y:LabelModel><y:ErdAttributesNodeLabelModel/></y:LabelModel><y:ModelParameter><y:ErdAttributesNodeLabelModelParameter/></y:ModelParameter></y:NodeLabel>
+          <y:BorderStyle color="#1E3A5F" type="line" width="1.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" backgroundColor="#1E3A5F" configuration="com.yworks.entityRelationship.label.name" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasLineColor="false" height="19.92626953125" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="t" textColor="#FFFFFF" verticalTextPosition="bottom" visible="true" width="42.28271484375" x="101.358642578125" xml:space="preserve" y="4.0">pagos</y:NodeLabel>
+          <y:NodeLabel alignment="left" autoSizePolicy="content" configuration="com.yworks.entityRelationship.label.attributes" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="125.28466796875" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="86.5537109375" x="2.0" xml:space="preserve" y="31.92626953125">PK id
+ref
+FK estudiante_id
+FK curso_id
+monto
+metodo
+fecha
+comprobante
+estado<y:LabelModel><y:ErdAttributesNodeLabelModel/></y:LabelModel><y:ModelParameter><y:ErdAttributesNodeLabelModelParameter/></y:ModelParameter></y:NodeLabel>
           <y:StyleProperties>
             <y:Property class="java.lang.Boolean" name="y.view.ShadowNodePainter.SHADOW_PAINTING" value="true"/>
           </y:StyleProperties>
         </y:GenericNode>
       </data>
     </node>
-
-    <node id="db_certificados">
-      <data key="d4"><![CDATA[Tabla certificados]]></data>
+    <node id="n14">
+      <data key="d4" xml:space="preserve"><![CDATA[Tabla certificados]]></data>
       <data key="d5">
         <y:GenericNode configuration="com.yworks.entityRelationship.big_entity">
           <y:Geometry height="165.0" width="235.0" x="755.0" y="700.0"/>
           <y:Fill color="#E8EEF7" color2="#B7C9E3" transparent="false"/>
-          <y:BorderStyle color="#1E3A5F" type="line" width="1.5"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" backgroundColor="#1E3A5F" configuration="com.yworks.entityRelationship.label.name" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasLineColor="false" modelName="internal" modelPosition="t" textColor="#FFFFFF" visible="true">certificados</y:NodeLabel>
-          <y:NodeLabel alignment="left" autoSizePolicy="content" configuration="com.yworks.entityRelationship.label.attributes" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" modelName="custom" textColor="#000000" visible="true">PK id : INT UNSIGNED&#10;UK codigo : VARCHAR(20)&#10;FK estudiante_id : INT UNSIGNED&#10;FK curso_id : INT UNSIGNED&#10;   fecha : DATE&#10;   estado : ENUM(vigente|regenerado|anulado)&#10;   pdf : VARCHAR(255)<y:LabelModel><y:ErdAttributesNodeLabelModel/></y:LabelModel><y:ModelParameter><y:ErdAttributesNodeLabelModelParameter/></y:ModelParameter></y:NodeLabel>
+          <y:BorderStyle color="#1E3A5F" type="line" width="1.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" backgroundColor="#1E3A5F" configuration="com.yworks.entityRelationship.label.name" fontFamily="Dialog" fontSize="13" fontStyle="bold" hasLineColor="false" height="19.92626953125" horizontalTextPosition="center" iconTextGap="4" modelName="internal" modelPosition="t" textColor="#FFFFFF" verticalTextPosition="bottom" visible="true" width="76.97265625" x="79.013671875" xml:space="preserve" y="4.0">certificados</y:NodeLabel>
+          <y:NodeLabel alignment="left" autoSizePolicy="content" configuration="com.yworks.entityRelationship.label.attributes" fontFamily="Dialog" fontSize="11" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="98.33251953125" horizontalTextPosition="center" iconTextGap="4" modelName="custom" textColor="#000000" verticalTextPosition="bottom" visible="true" width="86.5537109375" x="2.0" xml:space="preserve" y="31.92626953125">PK id
+codigo
+FK estudiante_id
+FK curso_id
+fecha
+estado
+pdf<y:LabelModel><y:ErdAttributesNodeLabelModel/></y:LabelModel><y:ModelParameter><y:ErdAttributesNodeLabelModelParameter/></y:ModelParameter></y:NodeLabel>
           <y:StyleProperties>
             <y:Property class="java.lang.Boolean" name="y.view.ShadowNodePainter.SHADOW_PAINTING" value="true"/>
           </y:StyleProperties>
         </y:GenericNode>
       </data>
     </node>
-
-    <!-- ==================== RELACIONES ARQUITECTURA ==================== -->
-
-    <edge id="e_entry_auth" source="n_entry" target="n_auth_ctrl">
+    <edge id="e0" source="n0" target="n4">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#475569" type="line" width="1.2"/>
+          <y:LineStyle color="#475569" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
-          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" textColor="#334155" visible="true">autentica</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="16.2509765625" horizontalTextPosition="center" iconTextGap="4" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#334155" verticalTextPosition="bottom" visible="true" width="44.5859375" x="2.0" xml:space="preserve" y="24.8505859375">autentica<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
-    <edge id="e_entry_pages" source="n_entry" target="n_pages">
+    <edge id="e1" source="n0" target="n1">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#475569" type="line" width="1.2"/>
+          <y:LineStyle color="#475569" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
-          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" textColor="#334155" visible="true">redirige</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="16.2509765625" horizontalTextPosition="center" iconTextGap="4" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#334155" verticalTextPosition="bottom" visible="true" width="37.349609375" x="11.33251953125" xml:space="preserve" y="2.0">redirige<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
-    <edge id="e_pages_modules" source="n_pages" target="n_modules">
+    <edge id="e2" source="n1" target="n2">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#475569" type="dashed" width="1.2"/>
+          <y:LineStyle color="#475569" type="dashed" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
-          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" textColor="#334155" visible="true">incluye</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="16.2509765625" horizontalTextPosition="center" iconTextGap="4" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#334155" verticalTextPosition="bottom" visible="true" width="35.1279296875" x="12.454345703125" xml:space="preserve" y="1.3571950604838747">incluye<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
-    <edge id="e_pages_assets" source="n_pages" target="n_assets">
+    <edge id="e3" source="n1" target="n3">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#475569" type="dashed" width="1.2"/>
+          <y:LineStyle color="#475569" type="dashed" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
-          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" textColor="#334155" visible="true">carga CSS/JS</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="16.2509765625" horizontalTextPosition="center" iconTextGap="4" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#334155" verticalTextPosition="bottom" visible="true" width="66.802734375" x="-3.383056640625" xml:space="preserve" y="15.502253969254042">carga CSS/JS<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
-    <edge id="e_pages_controllers" source="n_pages" target="n_controllers">
+    <edge id="e4" source="n1" target="n5">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#475569" type="line" width="1.4"/>
+          <y:LineStyle color="#475569" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
-          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" textColor="#334155" visible="true">fetch / POST / GET</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="16.2509765625" horizontalTextPosition="center" iconTextGap="4" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#334155" verticalTextPosition="bottom" visible="true" width="90.1328125" x="2.0" xml:space="preserve" y="12.8857421875">fetch / POST / GET<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
-    <edge id="e_auth_models" source="n_auth_ctrl" target="n_models">
+    <edge id="e5" source="n4" target="n6">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#475569" type="line" width="1.2"/>
+          <y:LineStyle color="#475569" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
-    <edge id="e_controllers_models" source="n_controllers" target="n_models">
+    <edge id="e6" source="n5" target="n6">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#475569" type="line" width="1.4"/>
+          <y:LineStyle color="#475569" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
-          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" textColor="#334155" visible="true">consulta / persiste</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="16.2509765625" horizontalTextPosition="center" iconTextGap="4" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#334155" verticalTextPosition="bottom" visible="true" width="84.595703125" x="2.0" xml:space="preserve" y="14.884765625">consulta / persiste<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
-    <edge id="e_controllers_storage" source="n_controllers" target="n_storage">
+    <edge id="e7" source="n5" target="n8">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#475569" type="dashed" width="1.2"/>
+          <y:LineStyle color="#475569" type="dashed" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
-          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" textColor="#334155" visible="true">sube / sirve comprobantes</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="16.2509765625" horizontalTextPosition="center" iconTextGap="4" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#334155" verticalTextPosition="bottom" visible="true" width="121.2802734375" x="85.94692072792657" xml:space="preserve" y="17.869384765625">sube / sirve comprobantes<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
-    <edge id="e_models_conn" source="n_models" target="n_connection">
+    <edge id="e8" source="n6" target="n7">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#475569" type="line" width="1.2"/>
+          <y:LineStyle color="#475569" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
-          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" textColor="#334155" visible="true">usa PDO</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="16.2509765625" horizontalTextPosition="center" iconTextGap="4" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#334155" verticalTextPosition="bottom" visible="true" width="44.5712890625" x="-52.263671875" xml:space="preserve" y="2.0">usa PDO<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
-    <edge id="e_models_db_usuarios" source="n_models" target="db_usuarios">
+    <edge id="e9" source="n6" target="n9">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#15803D" type="dashed" width="1.1"/>
+          <y:LineStyle color="#15803D" type="dashed" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
-    <edge id="e_models_db_estudiantes" source="n_models" target="db_estudiantes">
+    <edge id="e10" source="n6" target="n10">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#15803D" type="dashed" width="1.1"/>
+          <y:LineStyle color="#15803D" type="dashed" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
-    <edge id="e_models_db_cursos" source="n_models" target="db_cursos">
+    <edge id="e11" source="n6" target="n11">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#15803D" type="dashed" width="1.1"/>
+          <y:LineStyle color="#15803D" type="dashed" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
-    <!-- ==================== RELACIONES ENTIDAD-RELACION (FK) ==================== -->
-
-    <edge id="fk_mat_est" source="db_estudiantes" target="db_matriculas">
+    <edge id="e12" source="n10" target="n12">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#1E3A5F" type="line" width="1.5"/>
+          <y:LineStyle color="#1E3A5F" type="line" width="1.0"/>
           <y:Arrows source="crows_foot_one" target="crows_foot_many_optional"/>
-          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A5F" visible="true">1:N estudiante_id</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="16.2509765625" horizontalTextPosition="center" iconTextGap="4" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#1E3A5F" verticalTextPosition="bottom" visible="true" width="81.83203125" x="-26.6724515874335" xml:space="preserve" y="44.9201741536458">1:N estudiante_id<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
-    <edge id="fk_mat_cur" source="db_cursos" target="db_matriculas">
+    <edge id="e13" source="n11" target="n12">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#1E3A5F" type="line" width="1.5"/>
+          <y:LineStyle color="#1E3A5F" type="line" width="1.0"/>
           <y:Arrows source="crows_foot_one" target="crows_foot_many_optional"/>
-          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A5F" visible="true">1:N curso_id</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="16.2509765625" horizontalTextPosition="center" iconTextGap="4" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#1E3A5F" verticalTextPosition="bottom" visible="true" width="60.1376953125" x="-96.720947265625" xml:space="preserve" y="49.3604736328125">1:N curso_id<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
-    <edge id="fk_pag_est" source="db_estudiantes" target="db_pagos">
+    <edge id="e14" source="n10" target="n13">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#1E3A5F" type="line" width="1.5"/>
+          <y:LineStyle color="#1E3A5F" type="line" width="1.0"/>
           <y:Arrows source="crows_foot_one" target="crows_foot_many_optional"/>
-          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A5F" visible="true">1:N estudiante_id</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="16.2509765625" horizontalTextPosition="center" iconTextGap="4" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#1E3A5F" verticalTextPosition="bottom" visible="true" width="81.83203125" x="29.653236025855563" xml:space="preserve" y="36.54156494140625">1:N estudiante_id<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
-    <edge id="fk_pag_cur" source="db_cursos" target="db_pagos">
+    <edge id="e15" source="n11" target="n13">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#1E3A5F" type="line" width="1.5"/>
+          <y:LineStyle color="#1E3A5F" type="line" width="1.0"/>
           <y:Arrows source="crows_foot_one" target="crows_foot_many_optional"/>
-          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A5F" visible="true">1:N curso_id</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="16.2509765625" horizontalTextPosition="center" iconTextGap="4" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#1E3A5F" verticalTextPosition="bottom" visible="true" width="60.1376953125" x="-17.692586065496016" xml:space="preserve" y="29.39617919921875">1:N curso_id<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
-    <edge id="fk_cer_est" source="db_estudiantes" target="db_certificados">
+    <edge id="e16" source="n10" target="n14">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#1E3A5F" type="line" width="1.5"/>
+          <y:LineStyle color="#1E3A5F" type="line" width="1.0"/>
           <y:Arrows source="crows_foot_one" target="crows_foot_many_optional"/>
-          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A5F" visible="true">1:N estudiante_id</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="16.2509765625" horizontalTextPosition="center" iconTextGap="4" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#1E3A5F" verticalTextPosition="bottom" visible="true" width="81.83203125" x="149.63985473632806" xml:space="preserve" y="70.088119774534">1:N estudiante_id<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
-    <edge id="fk_cer_cur" source="db_cursos" target="db_certificados">
+    <edge id="e17" source="n11" target="n14">
       <data key="d9">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
-          <y:LineStyle color="#1E3A5F" type="line" width="1.5"/>
+          <y:LineStyle color="#1E3A5F" type="line" width="1.0"/>
           <y:Arrows source="crows_foot_one" target="crows_foot_many_optional"/>
-          <y:EdgeLabel alignment="center" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" textColor="#1E3A5F" visible="true">1:N curso_id</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="16.2509765625" horizontalTextPosition="center" iconTextGap="4" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#1E3A5F" verticalTextPosition="bottom" visible="true" width="60.1376953125" x="23.8918569136639" xml:space="preserve" y="29.3958740234375">1:N curso_id<y:PreferredPlacementDescriptor angle="0.0" angleOffsetOnRightSide="0" angleReference="absolute" angleRotationOnRightSide="co" distance="-1.0" frozen="true" placement="anywhere" side="anywhere" sideReference="relative_to_edge_flow"/></y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-
   </graph>
   <data key="d6">
     <y:Resources/>

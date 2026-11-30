@@ -1,14 +1,14 @@
 <?php
-require_once __DIR__ . '/src/config.php/auth.php';
+    require_once __DIR__ . '/src/config.php/auth.php';
 
-if (usuario_actual()) {
-    header('Location: /src/pages/overview.php', true, 303);
-    exit;
-}
+    if (usuario_actual()) {
+        header('Location: /src/pages/overview.php', true, 303);
+        exit;
+    }
 
-$flash = flash_leer();
-$error = ($flash && ($flash['tipo'] ?? '') === 'error') ? $flash['msg'] : null;
-$email = is_string($flash['old']['email'] ?? null) ? $flash['old']['email'] : '';
+    $flash = flash_leer();
+    $error = ($flash && ($flash['tipo'] ?? '') === 'error') ? $flash['msg'] : null;
+    $email = is_string($flash['old']['email'] ?? null) ? $flash['old']['email'] : '';
 ?>
 <!doctype html>
 <html lang="es">

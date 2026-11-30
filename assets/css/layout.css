@@ -4,7 +4,8 @@ body.dashboard { @apply relative min-h-screen p-3 lg:p-5 bg-canvas text-ink text
 .content { @apply min-w-0 m-2 lg:m-3 bg-white/72 backdrop-blur-md border border-white/80 rounded-2xl; }
 
 /* Menú lateral: fijo en escritorio, deslizable en móvil (assets/js/sidebar.js) */
-.sidebar { @apply fixed inset-y-0 left-0 z-30 flex flex-col w-[260px] px-6 py-8 overflow-y-auto bg-soft/90 backdrop-blur-xl border-r border-white/75 rounded-r-2xl invisible -translate-x-full transition-transform lg:sticky lg:top-5 lg:self-start lg:h-[calc(100vh-2.5rem)] lg:w-auto lg:visible lg:translate-x-0 lg:bg-transparent lg:backdrop-blur-none lg:border-0 lg:rounded-none; }
+.sidebar { @apply fixed inset-y-0 left-0 z-30 flex flex-col w-[260px] px-6 py-8 overflow-y-auto bg-soft/90 backdrop-blur-xl border-r border-white/75 rounded-r-2xl invisible -translate-x-full transition-transform lg:sticky lg:top-8 lg:self-start lg:h-[calc(100vh-4rem)] lg:my-3 lg:ml-3 lg:px-5 lg:w-auto lg:visible lg:translate-x-0 lg:bg-white/35 lg:backdrop-blur-none lg:border lg:border-white/80 lg:rounded-2xl; }
+/* En escritorio el menú es una tarjeta propia (como .content): al ser sticky, conserva su borde redondeado al desplazarse */
 .sidebar.is-open { @apply visible translate-x-0 shadow-xl; }
 .sidebar-head { @apply flex items-center justify-between; }
 .topbar .menu-btn { @apply lg:hidden; }
@@ -30,7 +31,7 @@ body.dashboard { @apply relative min-h-screen p-3 lg:p-5 bg-canvas text-ink text
 .sidebar-toggle { @apply grid place-items-center size-8 rounded-md text-ink-3 cursor-pointer hover:text-ink hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-violeta; }
 .sidebar-icon { @apply relative size-[18px] border-[1.5px] border-current rounded-[4px]; }
 .sidebar-icon::before { content: ""; @apply absolute inset-y-0 left-[5px] w-[1.5px] bg-current; }
-html.sidebar-collapsed .shell { @apply lg:grid-cols-[76px_1fr]; }
+html.sidebar-collapsed .shell { @apply lg:grid-cols-[88px_1fr]; }
 html.sidebar-collapsed .sidebar { @apply lg:px-3 lg:items-center lg:overflow-x-hidden; }
 html.sidebar-collapsed .sidebar-head { @apply lg:justify-center; }
 html.sidebar-collapsed .sidebar-toggle { @apply lg:hidden; }
